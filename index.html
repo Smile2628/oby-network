@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Qurthuby | Portofolio</title>
+
+<style>
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    scroll-behavior: smooth;
+
+}
+
+
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: #080b18;
+
+    color: white;
+
+    overflow-x: hidden;
+
+}
+
+
+
+body.light {
+
+    background: #edf1ff;
+
+    color: #17203b;
+
+}
+
+
+
+nav {
+
+    position: fixed;
+
+    top: 0;
+
+    width: 100%;
+
+    padding: 20px 8%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    background: rgba(8,11,24,.8);
+
+    backdrop-filter: blur(15px);
+
+    z-index: 10;
+
+    border-bottom: 1px solid #ffffff15;
+
+}
+
+
+
+.logo {
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    color: #8b83ff;
+
+}
+
+
+
+nav a {
+
+    color: white;
+
+    text-decoration: none;
+
+    margin-left: 20px;
+
+    font-size: 14px;
+
+}
+
+
+
+nav a:hover {
+
+    color: #8b83ff;
+
+}
+
+
+
+button {
+
+    cursor: pointer;
+
+    border: none;
+
+}
+
+
+
+.hero {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 120px 20px 70px;
+
+    background:
+
+      radial-gradient(circle at 50% 40%, #4937a744, transparent 45%);
+
+}
+
+
+
+.profile {
+
+    width: 135px;
+
+    height: 135px;
+
+    border-radius: 50%;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 43px;
+
+    font-weight: bold;
+
+    background: linear-gradient(135deg,#7667ff,#00d4ff);
+
+    box-shadow: 0 0 35px #7667ff88;
+
+    animation: float 3s ease-in-out infinite;
+
+    margin-bottom: 30px;
+
+}
+
+
+
+@keyframes float {
+
+    50% { transform: translateY(-15px); }
+
+}
+
+
+
+.tag {
+
+    color: #a9a2ff;
+
+    letter-spacing: 4px;
+
+    font-size: 12px;
+
+    margin-bottom: 20px;
+
+}
+
+
+
+h1 {
+
+    font-size: clamp(35px,7vw,68px);
+
+    margin-bottom: 15px;
+
+}
+
+
+
+h1 span {
+
+    background: linear-gradient(90deg,#8b83ff,#00d4ff);
+
+    background-clip: text;
+
+    color: transparent;
+
+}
+
+
+
+.subtitle {
+
+    color: #a8aecb;
+
+    line-height: 1.8;
+
+    max-width: 550px;
+
+}
+
+
+
+.actions {
+
+    margin-top: 30px;
+
+    display: flex;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+}
+
+
+
+.btn {
+
+    padding: 14px 25px;
+
+    border-radius: 30px;
+
+    background: linear-gradient(90deg,#7063ff,#00bfe9);
+
+    color: white;
+
+    font-weight: bold;
+
+    transition: .3s;
+
+}
+
+
+
+.btn:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 0 25px #7063ff88;
+
+}
+
+
+
+.btn-outline {
+
+    background: transparent;
+
+    border: 1px solid #8178ff;
+
+    color: white;
+
+}
+
+
+
+section {
+
+    padding: 90px 8%;
+
+}
+
+
+
+.section-title {
+
+    text-align: center;
+
+    font-size: 32px;
+
+    margin-bottom: 40px;
+
+}
+
+
+
+.section-title span {
+
+    color: #8b83ff;
+
+}
+
+
+
+.about {
+
+    text-align: center;
+
+    max-width: 750px;
+
+    margin: auto;
+
+    color: #a8aecb;
+
+    line-height: 2;
+
+}
+
+
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+
+    gap: 22px;
+
+}
+
+
+
+.card {
+
+    padding: 30px;
+
+    border: 1px solid #8178ff44;
+
+    border-radius: 18px;
+
+    background: linear-gradient(145deg,#171b36,#101326);
+
+    transition: .3s;
+
+}
+
+
+
+.card:hover {
+
+    transform: translateY(-10px);
+
+    border-color: #8b83ff;
+
+    box-shadow: 0 10px 35px #5145ff22;
+
+}
+
+
+
+.card h3 {
+
+    margin-bottom: 12px;
+
+    color: #a9a2ff;
+
+}
+
+
+
+.card p {
+
+    color: #a8aecb;
+
+    line-height: 1.7;
+
+    font-size: 14px;
+
+}
+
+
+
+/* INTERACTIVE SKILL DETAILS */
+.skill-card {
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+.skill-hint {
+    display: inline-block;
+    margin-top: 18px;
+    color: #00d4ff;
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+.skill-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    padding: 22px;
+    background: rgba(3, 5, 16, .82);
+    backdrop-filter: blur(12px);
+    align-items: center;
+    justify-content: center;
+}
+.skill-modal.active { display: flex; }
+.skill-modal-panel {
+    position: relative;
+    width: min(100%, 620px);
+    max-height: min(85vh, 760px);
+    overflow-y: auto;
+    padding: 38px;
+    border: 1px solid #8178ff66;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #1b2040, #0d1125);
+    box-shadow: 0 25px 90px #0009, 0 0 45px #5145ff22;
+    animation: skillPanelIn .28s ease both;
+}
+@keyframes skillPanelIn {
+    from { opacity: 0; transform: translateY(18px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.skill-modal-label {
+    color: #00d4ff;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+.skill-modal-panel h2 {
+    color: #a9a2ff;
+    font-size: clamp(25px, 5vw, 34px);
+    margin: 0 42px 16px 0;
+}
+.skill-modal-panel p {
+    color: #c0c6df;
+    line-height: 1.8;
+    font-size: 14px;
+}
+.skill-modal-panel h3 {
+    margin: 26px 0 12px;
+    font-size: 15px;
+    color: #fff;
+}
+.skill-modal-panel ul {
+    padding-left: 20px;
+    color: #c0c6df;
+    line-height: 2;
+    font-size: 14px;
+}
+.skill-modal-panel li::marker { color: #8b83ff; }
+.skill-modal-panel .skill-modal-note {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #ffffff18;
+    color: #929bbb;
+    font-size: 13px;
+}
+.skill-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: transparent;
+    color: #fff;
+    font-size: 30px;
+    line-height: 1;
+}
+body.light .skill-modal-panel {
+    background: linear-gradient(145deg, #fff, #edf1ff);
+}
+body.light .skill-modal-panel p,
+body.light .skill-modal-panel ul { color: #4b5675; }
+body.light .skill-modal-panel h3 { color: #17203b; }
+body.light .skill-modal-close { color: #17203b; }
+@media(max-width:600px) {
+    .skill-modal { padding: 14px; }
+    .skill-modal-panel { padding: 30px 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .skill-modal-panel { animation: none; }
+}
+
+/* BAGIAN SERTIFIKAT */
+
+.certificate-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+
+    gap: 22px;
+
+}
+
+
+
+.certificate-card {
+
+    background: linear-gradient(145deg,#171b36,#101326);
+
+    border: 1px solid #8178ff44;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    transition: .3s;
+
+    cursor: pointer;
+
+}
+
+
+
+.certificate-card:hover {
+
+    transform: translateY(-8px);
+
+    border-color: #8b83ff;
+
+    box-shadow: 0 10px 35px #5145ff33;
+
+}
+
+
+
+.certificate-card img {
+
+    width: 100%;
+
+    height: 190px;
+
+    object-fit: contain;
+
+    background: #11152a;
+
+    padding: 10px;
+
+    display: block;
+
+    transition: .3s;
+
+}
+
+
+
+.certificate-card:hover img {
+
+    transform: scale(1.04);
+
+}
+
+
+
+.certificate-info {
+
+    padding: 17px;
+
+    text-align: center;
+
+}
+
+
+
+.certificate-info h3 {
+
+    color: #a9a2ff;
+
+    font-size: 16px;
+
+    margin-bottom: 8px;
+
+}
+
+
+
+.certificate-info p {
+
+    color: #a8aecb;
+
+    font-size: 13px;
+
+}
+
+
+
+/* LIGHTBOX */
+
+.lightbox {
+
+    display: none;
+
+    position: fixed;
+
+    z-index: 100;
+
+    inset: 0;
+
+    background: rgba(0,0,0,.92);
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+
+}
+
+
+
+.lightbox.active {
+
+    display: flex;
+
+}
+
+
+
+.lightbox img {
+
+    max-width: 95%;
+
+    max-height: 85vh;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    box-shadow: 0 0 35px #7667ff66;
+
+}
+
+
+
+.lightbox-close {
+
+    position: absolute;
+
+    top: 20px;
+
+    right: 30px;
+
+    color: white;
+
+    font-size: 38px;
+
+    background: transparent;
+
+}
+
+
+
+/* CONTACT */
+
+.contact {
+
+    text-align: center;
+
+    background: radial-gradient(circle,#342b6844,transparent 65%);
+
+}
+
+
+
+.contact .subtitle {
+
+    max-width: 100%;
+
+    width: 100%;
+
+    text-align: center;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+    display: block;
+
+}
+
+
+
+footer {
+
+    padding: 25px;
+
+    text-align: center;
+
+    color: #9299b8;
+
+    border-top: 1px solid #ffffff15;
+
+}
+
+
+
+#message {
+
+    margin-top: 25px;
+
+    color: #00d4ff;
+
+    font-weight: bold;
+
+}
+
+
+
+body.light nav {
+
+    background: rgba(237,241,255,.9);
+
+}
+
+
+
+body.light nav a,
+
+body.light .btn-outline {
+
+    color: #17203b;
+
+}
+
+
+
+body.light .card,
+
+body.light .certificate-card {
+
+    background: white;
+
+}
+
+
+
+body.light .card p,
+
+body.light .about,
+
+body.light .subtitle,
+
+body.light .certificate-info p {
+
+    color: #4b5675;
+
+}
+
+
+
+body.light .card h3,
+
+body.light .certificate-info h3 {
+
+    color: #5145bb;
+
+}
+
+
+
+body.light .certificate-card img {
+
+    background: #edf1ff;
+
+}
+
+
+
+@media(max-width:600px) {
+
+    nav { padding: 16px 5%; }
+
+    nav a { margin-left: 8px; font-size: 11px; }
+
+    .logo { font-size: 16px; }
+
+    section { padding: 75px 6%; }
+
+
+
+    .certificate-grid {
+
+        grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+
+        gap: 12px;
+
+    }
+
+
+
+    .certificate-card img {
+
+        height: 140px;
+
+    }
+
+
+
+    .certificate-info {
+
+        padding: 12px;
+
+    }
+
+
+
+    .certificate-info h3 {
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+
+/* ===== MOTION / LENIS ===== */
+html { scroll-behavior: auto !important; }
+.lenis, .lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* ===== PREMIUM INTERACTIONS ===== */
+.hero h1 { perspective: 800px; }
+.hero h1 .word { display: inline-block; }
+.hero .tag { will-change: transform, opacity; }
+.card, .certificate-card, .btn { will-change: transform; }
+.card, .certificate-card { transform-style: preserve-3d; }
+.card::after, .certificate-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #8b83ff20, transparent 42%);
+  transition: opacity .25s ease;
+}
+.card, .certificate-card { position: relative; overflow: hidden; }
+.card:hover::after, .certificate-card:hover::after { opacity: 1; }
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: -60% auto -60% -35%;
+  width: 25%;
+  transform: rotate(20deg);
+  background: linear-gradient(90deg, transparent, #ffffff55, transparent);
+  transition: left .65s ease;
+}
+.btn:hover::after { left: 120%; }
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.custom-cursor, body.custom-cursor a, body.custom-cursor button { cursor: none; }
+  .aq-cursor, .aq-cursor-ring {
+    position: fixed; left: 0; top: 0; z-index: 9999;
+    pointer-events: none; border-radius: 50%;
+    opacity: 0; transform: translate(-50%, -50%);
+  }
+  .aq-cursor { width: 6px; height: 6px; background: #fff; }
+  .aq-cursor-ring {
+    width: 30px; height: 30px; border: 1px solid #9a91ff;
+    transition: width .2s ease, height .2s ease, border-color .2s ease;
+  }
+  .aq-cursor-ring.is-hover { width: 48px; height: 48px; border-color: #00d4ff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aq-cursor, .aq-cursor-ring { display: none !important; }
+}
+
+</style>
+
+<!-- Animation libraries: GSAP + ScrollTrigger + Lenis -->
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+
+</head>
+
+
+
+<body>
+
+
+
+<nav>
+
+    <div class="logo">AQ.</div>
+
+    <div>
+
+        <a href="#home">Home</a>
+
+        <a href="#about">About</a>
+
+        <a href="#skills">Skills</a>
+
+        <a href="#certificates">Sertifikat</a>
+
+        <a href="#contact">Contact</a>
+
+    </div>
+
+</nav>
+
+
+
+<div class="hero" id="home">
+
+    <div class="profile">AQ</div>
+
+    <div class="tag">WELCOME TO MY WEBSITE</div>
+
+
+
+    <h1>I'm <span>Ahmad Qurthuby</span></h1>
+
+
+
+    <p class="subtitle">
+
+        Student of TJKT | Technology Enthusiast<br>
+
+        Exploring technology, networking, and web development.
+
+    </p>
+
+
+
+    <div class="actions">
+
+        <button class="btn" onclick="kenalan()">
+
+            Kenali Saya
+
+        </button>
+
+
+
+        <a href="#skills">
+
+            <button class="btn btn-outline">
+
+                Lihat Keahlian
+
+            </button>
+
+        </a>
+
+    </div>
+
+
+
+    <div id="message"></div>
+
+</div>
+
+
+
+<section id="about">
+
+    <h2 class="section-title">About <span>Me</span></h2>
+
+
+
+    <p class="about">
+
+        Halo! Saya Ahmad Qurthuby, seorang pelajar jurusan
+
+        Teknik Jaringan Komputer dan Telekomunikasi (TJKT).
+
+        Saya tertarik dengan dunia teknologi, jaringan komputer,
+
+        server, dan pengembangan website.
+
+        Website ini merupakan salah satu proyek belajar saya.
+
+    </p>
+
+</section>
+
+
+
+<section id="skills">
+
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+
+
+    <div class="cards">
+
+        <button class="card skill-card" type="button" onclick="bukaSkill('networking')" aria-haspopup="dialog" aria-controls="skillModal">
+            <h3>Networking</h3>
+            <p>Mempelajari IP Address, DHCP, DNS, routing, dan konfigurasi jaringan.</p>
+            <span class="skill-hint">Klik untuk selengkapnya</span>
+        </button>
+
+        <button class="card skill-card" type="button" onclick="bukaSkill('linux')" aria-haspopup="dialog" aria-controls="skillModal">
+            <h3>Linux Server</h3>
+            <p>Mempelajari Debian Server, Apache, SSH, FTP, dan Samba.</p>
+            <span class="skill-hint">Klik untuk selengkapnya</span>
+        </button>
+
+        <button class="card skill-card" type="button" onclick="bukaSkill('web')" aria-haspopup="dialog" aria-controls="skillModal">
+            <h3>Web Development</h3>
+            <p>Mengenal HTML, CSS, JavaScript, dan pembuatan website.</p>
+            <span class="skill-hint">Klik untuk selengkapnya</span>
+        </button>
+
+    </div>
+
+</section>
+
+<div class="skill-modal" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle" onclick="tutupSkill(event)">
+    <div class="skill-modal-panel">
+        <button class="skill-modal-close" type="button" aria-label="Tutup" onclick="tutupSkill()">×</button>
+        <div class="skill-modal-label">AREA OF INTEREST</div>
+        <h2 id="skillModalTitle"></h2>
+        <p id="skillModalDescription"></p>
+        <h3>Materi yang dipelajari</h3>
+        <ul id="skillModalTopics"></ul>
+        <p class="skill-modal-note" id="skillModalNote"></p>
+    </div>
+</div>
+
+<section id="certificates">
+
+    <h2 class="section-title">My <span>Certificates</span></h2>
+
+
+
+    <p class="about" style="margin-bottom:35px;">
+
+        Beberapa sertifikat dan pencapaian yang pernah saya dapatkan.
+
+        Klik gambar untuk melihat ukuran lebih besar.
+
+    </p>
+
+
+
+    <div class="certificate-grid">
+
+
+
+        <div class="certificate-card" onclick="bukaSertifikat(this)">
+
+            <img src="https://cdn.corenexis.com/f/eND003Rt.png" alt="Sertifikat 1" loading="lazy">
+
+            <div class="certificate-info">
+
+                <h3>IMAM LENS</h3>
+
+                <p>Sertifikat Penghargaan</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="certificate-card" onclick="bukaSertifikat(this)">
+
+            <img src="https://cdn.corenexis.com/f/6sQ64L14.png" alt="Gemini Certified Student K12" loading="lazy">
+
+            <div class="certificate-info">
+
+                <h3>Gemini Certified Student</h3>
+
+                <p>Certificate of Achievement</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="certificate-card" onclick="bukaSertifikat(this)">
+
+            <img src="https://cdn.corenexis.com/f/FShTX3Px.png" alt="Sertifikat Cybersecurity" loading="lazy">
+
+            <div class="certificate-info">
+
+                <h3>Cybersecurity Foundations</h3>
+
+                <p>Certificate of Completion</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="certificate-card" onclick="bukaSertifikat(this)">
+
+            <img src="https://cdn.corenexis.com/f/de0EzkBW.png" alt="Cisco Introduction to Cybersecurity" loading="lazy">
+
+            <div class="certificate-info">
+
+                <h3>Cisco Cybersecurity</h3>
+
+                <p>Introduction to Cybersecurity</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="certificate-card" onclick="bukaSertifikat(this)">
+
+            <img src="https://cdn.corenexis.com/f/CLKlJpnO.png" alt="Piagam Peringkat Nasional" loading="lazy">
+
+            <div class="certificate-info">
+
+                <h3>Peringkat Nasional</h3>
+
+                <p>Piagam Penghargaan</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="certificate-card" onclick="bukaSertifikat(this)">
+
+            <img src="https://cdn.corenexis.com/f/YkiyI1b6.png" alt="Medali Perak" loading="lazy">
+
+            <div class="certificate-info">
+
+                <h3>Medali Perak</h3>
+
+                <p>Indonesia Golden Generation Olympiad</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="certificate-card" onclick="bukaSertifikat(this)">
+
+            <img src="https://cdn.corenexis.com/f/g7amq0SW.png" alt="Medali Emas" loading="lazy">
+
+            <div class="certificate-info">
+
+                <h3>Medali Emas</h3>
+
+                <p>Olimpiade Pelajar Berprestasi Nusantara</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="certificate-card" onclick="bukaSertifikat(this)">
+
+            <img src="https://cdn.corenexis.com/f/aN4cEIth.jpeg" alt="Pocari Sweat Run 3K" loading="lazy">
+
+            <div class="certificate-info">
+
+                <h3>Pocari Sweat Run 3K</h3>
+
+                <p>Certificate of Participation</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="certificate-card" onclick="bukaSertifikat(this)">
+
+            <img src="https://cdn.corenexis.com/f/B35u58tx.jpeg" alt="Computer Training Activities" loading="lazy">
+
+            <div class="certificate-info">
+
+                <h3>Computer Training</h3>
+
+                <p>Certificate of Appreciation</p>
+
+            </div>
+
+        </div>
+
+        <div class="certificate-card" onclick="bukaSertifikat(this)">
+            <img src="https://raw.githubusercontent.com/Smile2628/portfolio-ahmad-qurthuby/main/sertifikat/sertifikat-peringkat-nasional.jpg"
+                 alt="Sertifikat Peringkat 1240 Peserta Terbaik Nasional"
+                 loading="lazy">
+            <div class="certificate-info">
+                <h3>Peringkat 1240 Nasional</h3>
+                <p>Sertifikat Penghargaan — Penerbit Online Indonesia</p>
+            </div>
+        </div>
+
+
+
+
+    </div>
+
+</section>
+
+
+
+<div class="lightbox" id="lightbox" onclick="tutupSertifikat(event)">
+
+    <button class="lightbox-close" onclick="tutupSertifikat(event)">×</button>
+
+    <img id="gambarBesar" src="" alt="Sertifikat ukuran besar">
+
+</div>
+
+
+
+<section class="contact" id="contact">
+
+    <h2 class="section-title">Let's <span>Connect</span></h2>
+
+
+
+    <p class="subtitle">
+
+        Terima kasih sudah mengunjungi website saya!
+
+    </p>
+
+
+
+    <div class="actions">
+
+        <button class="btn" onclick="sapa()">
+
+            Sapa Saya
+
+        </button>
+
+
+
+        <button class="btn btn-outline" onclick="gantiTema()">
+
+            Ubah Tema
+
+        </button>
+
+    </div>
+
+
+
+    <div id="message2"></div>
+
+</section>
+
+
+
+<footer>
+
+    © 2026 Ahmad Qurthuby | Personal Website
+
+    <br><br>
+
+    Built with HTML, CSS & JavaScript
+
+</footer>
+
+
+
+<script>
+
+const skillDetails = {
+    networking: {
+        title: "Networking",
+        description: "Networking adalah bidang yang mempelajari bagaimana perangkat saling terhubung dan bertukar data melalui jaringan komputer. Saya mempelajari dasar perancangan, konfigurasi, dan pengelolaan jaringan.",
+        topics: ["IP Address dan subnetting untuk memahami pengalamatan perangkat.", "DHCP untuk membagikan konfigurasi IP secara otomatis.", "DNS untuk menerjemahkan nama domain menjadi alamat IP.", "Routing untuk menghubungkan beberapa jaringan.", "Konfigurasi MikroTik serta pengenalan static routing dan OSPF."],
+        note: "Fokus pembelajaran: memahami konsep jaringan dan mempraktikkan konfigurasi melalui simulasi maupun perangkat jaringan."
+    },
+    linux: {
+        title: "Linux Server",
+        description: "Linux Server berfokus pada penggunaan sistem operasi Linux untuk menyediakan layanan jaringan. Saya mempelajari Debian Server serta konfigurasi layanan yang umum digunakan dalam lingkungan server.",
+        topics: ["Instalasi dan konfigurasi dasar Debian Server.", "Apache sebagai web server untuk menjalankan website.", "SSH untuk administrasi server jarak jauh.", "FTP untuk memahami layanan transfer file.", "Samba untuk berbagi file antara Linux dan perangkat lain.", "Virtual host untuk mengelola beberapa website pada satu server."],
+        note: "Fokus pembelajaran: administrasi server, pengelolaan layanan, dan praktik konfigurasi di lingkungan virtual."
+    },
+    web: {
+        title: "Web Development",
+        description: "Web Development adalah proses membangun website dari sisi tampilan hingga interaksi. Saya mempelajari teknologi dasar web dan menerapkannya dalam pembuatan halaman website.",
+        topics: ["HTML untuk menyusun struktur dan konten halaman.", "CSS untuk mengatur tata letak, warna, dan tampilan responsif.", "JavaScript untuk menambahkan interaksi dan fungsi pada website.", "Membuat komponen interaktif seperti navigasi, kartu, dan modal.", "Mengelola proyek website serta mempublikasikannya melalui GitHub Pages."],
+        note: "Fokus pembelajaran: membangun website yang informatif, responsif, dan mudah digunakan."
+    }
+};
+
+function bukaSkill(key) {
+    const detail = skillDetails[key];
+    if (!detail) return;
+    document.getElementById("skillModalTitle").textContent = detail.title;
+    document.getElementById("skillModalDescription").textContent = detail.description;
+    document.getElementById("skillModalTopics").innerHTML = detail.topics
+        .map((topic) => "<li>" + topic + "</li>").join("");
+    document.getElementById("skillModalNote").textContent = detail.note;
+    document.getElementById("skillModal").classList.add("active");
+    document.body.style.overflow = "hidden";
+    document.querySelector(".skill-modal-close").focus();
+}
+
+function tutupSkill(event) {
+    if (event && event.target.id !== "skillModal" &&
+        !event.target.classList.contains("skill-modal-close")) return;
+    document.getElementById("skillModal").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+function kenalan() {
+
+    document.getElementById("message").innerHTML =
+
+    "Halo, senang bertemu dengan Anda.";
+
+}
+
+
+
+function sapa() {
+
+    document.getElementById("message2").innerHTML =
+
+    "Terima kasih telah mengunjungi portofolio Ahmad Qurthuby.";
+
+}
+
+
+
+function gantiTema() {
+
+    document.body.classList.toggle("light");
+
+}
+
+
+
+function bukaSertifikat(kartu) {
+
+    const gambar = kartu.querySelector("img");
+
+    document.getElementById("gambarBesar").src = gambar.src;
+
+    document.getElementById("lightbox").classList.add("active");
+
+}
+
+
+
+function tutupSertifikat(event) {
+
+    if (
+
+        event.target.id === "lightbox" ||
+
+        event.target.classList.contains("lightbox-close")
+
+    ) {
+
+        document.getElementById("lightbox").classList.remove("active");
+
+        document.getElementById("gambarBesar").src = "";
+
+    }
+
+}
+
+
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        tutupSkill();
+
+        document.getElementById("lightbox").classList.remove("active");
+
+    }
+
+});
+
+
+
+
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Lenis smooth scroll, synchronized with GSAP ScrollTrigger.
+  if (window.Lenis && window.gsap && window.ScrollTrigger && !reduceMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis({
+      duration: 1.1,
+      smoothWheel: true,
+      anchors: true
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+    window.portfolioLenis = lenis;
+  }
+
+  if (!window.gsap || reduceMotion) return;
+
+  // Hero entrance.
+  const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+  intro
+    .from(".profile", { y: 28, scale: 0.82, autoAlpha: 0, duration: 0.8 })
+    .from(".tag", { y: 18, autoAlpha: 0, duration: 0.55 }, "-=0.42")
+    .from(".hero h1", { y: 24, autoAlpha: 0, duration: 0.7 }, "-=0.3")
+    .from(".hero .subtitle", { y: 18, autoAlpha: 0, duration: 0.6 }, "-=0.35")
+    .from(".hero .actions", { y: 16, autoAlpha: 0, duration: 0.55 }, "-=0.3");
+
+  // Reveal section headings and content as they enter the viewport.
+  gsap.utils.toArray("section .section-title").forEach((heading) => {
+    gsap.from(heading, {
+      y: 28,
+      autoAlpha: 0,
+      duration: 0.7,
+      ease: "power3.out",
+      scrollTrigger: { trigger: heading, start: "top 88%", once: true }
+    });
+  });
+
+  gsap.utils.toArray("#skills .card, #certificates .certificate-card").forEach((card) => {
+    gsap.from(card, {
+      y: 38,
+      autoAlpha: 0,
+      duration: 0.65,
+      ease: "power2.out",
+      scrollTrigger: { trigger: card, start: "top 92%", once: true }
+    });
+  });
+
+  gsap.from(".about", {
+    y: 24,
+    autoAlpha: 0,
+    duration: 0.8,
+    ease: "power2.out",
+    scrollTrigger: { trigger: ".about", start: "top 88%", once: true }
+  });
+
+  gsap.from(".contact .actions", {
+    y: 22,
+    autoAlpha: 0,
+    duration: 0.65,
+    ease: "power2.out",
+    scrollTrigger: { trigger: ".contact", start: "top 82%", once: true }
+  });
+});
+</script>
+
+
+<!-- Motion: micro-interactions for buttons -->
+<script type="module">
+  import { animate, hover } from "https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!reduceMotion) {
+    hover(".btn", (element) => {
+      animate(element, { scale: 1.045 }, { type: "spring", stiffness: 420, damping: 22 });
+      return () => animate(element, { scale: 1 }, { duration: 0.22, ease: "easeOut" });
+    });
+  }
+</script>
+
+
+<!-- Premium GSAP effects: text reveal, parallax, magnetic buttons, and cursor -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!window.gsap || reduceMotion) return;
+
+  // Safe hero headline reveal: animate the existing markup without rewriting text.
+  const headline = document.querySelector(".hero h1");
+  if (headline) {
+    const name = headline.querySelector("span");
+    gsap.from(headline, {
+      y: 26,
+      autoAlpha: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      delay: 0.15,
+      clearProps: "transform"
+    });
+    if (name) {
+      gsap.from(name, {
+        y: 18,
+        autoAlpha: 0,
+        duration: 0.85,
+        ease: "power3.out",
+        delay: 0.3,
+        clearProps: "transform"
+      });
+    }
+  }
+
+  // Gentle background parallax in the hero.
+  const hero = document.querySelector(".hero");
+  if (hero && window.matchMedia("(pointer: fine)").matches) {
+    hero.addEventListener("pointermove", (event) => {
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      gsap.to(".profile", { x: x * 10, y: y * 8, duration: 0.6, ease: "power2.out", overwrite: true });
+    });
+    hero.addEventListener("pointerleave", () => {
+      gsap.to(".profile", { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.5)" });
+    });
+  }
+
+  // Magnetic movement for primary buttons; disabled on touch screens.
+  if (window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".actions .btn").forEach((button) => {
+      button.addEventListener("pointermove", (event) => {
+        const rect = button.getBoundingClientRect();
+        const dx = event.clientX - rect.left - rect.width / 2;
+        const dy = event.clientY - rect.top - rect.height / 2;
+        gsap.to(button, { x: dx * 0.12, y: dy * 0.16, duration: 0.35, ease: "power2.out" });
+      });
+      button.addEventListener("pointerleave", () => {
+        gsap.to(button, { x: 0, y: 0, duration: 0.6, ease: "elastic.out(1, 0.45)" });
+      });
+    });
+
+    // Lightweight custom cursor; native cursor remains on touch devices.
+    document.body.classList.add("custom-cursor");
+    const dot = document.createElement("div");
+    const ring = document.createElement("div");
+    dot.className = "aq-cursor";
+    ring.className = "aq-cursor-ring";
+    document.body.append(dot, ring);
+    gsap.set([dot, ring], { xPercent: -50, yPercent: -50 });
+    window.addEventListener("pointermove", (event) => {
+      gsap.to(dot, { x: event.clientX, y: event.clientY, duration: 0.08, overwrite: true });
+      gsap.to(ring, { x: event.clientX, y: event.clientY, duration: 0.22, ease: "power2.out", overwrite: true });
+      gsap.set([dot, ring], { opacity: 1 });
+    });
+    document.querySelectorAll("a, button, .certificate-card").forEach((item) => {
+      item.addEventListener("pointerenter", () => ring.classList.add("is-hover"));
+      item.addEventListener("pointerleave", () => ring.classList.remove("is-hover"));
+    });
+    document.addEventListener("pointerleave", () => gsap.to([dot, ring], { opacity: 0, duration: 0.2 }));
+  }
+
+  // Subtle pointer-following highlight on skill and certificate cards.
+  document.querySelectorAll(".card, .certificate-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--pointer-x", ((event.clientX - rect.left) / rect.width * 100) + "%");
+      card.style.setProperty("--pointer-y", ((event.clientY - rect.top) / rect.height * 100) + "%");
+    });
+  });
+});
+</script>
+
+</body>
+
+</html>
+
+
+
+
+
