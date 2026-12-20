@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 512">
+<defs>
+ <clipPath id="lower"><rect x="0" y="265" width="1024" height="247"/></clipPath>
+</defs>
+<rect width="1024" height="512" fill="#08112f"/>
+<g font-family="Arial Black, Impact, sans-serif" font-size="300" font-weight="900" font-style="italic" text-anchor="middle" letter-spacing="-18">
+ <text x="510" y="365" fill="#f8f8f3">OBY</text>
+ <g clip-path="url(#lower)">
+  <text x="510" y="365" fill="#f5a400">OBY</text>
+ </g>
+</g>
+<g stroke="#08112f" stroke-width="12" opacity=".98">
+ <path d="M190 315 L590 220 M180 350 L600 255 M195 385 L610 290 M425 405 L700 300 M650 405 L790 365"/>
+</g>
+<g fill="#f5a400">
+ <path d="M830 140h18v18h-18zM870 105h13v13h-13zM900 75h9v9h-9z"/>
+</g>
+</svg>
