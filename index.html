@@ -76,6 +76,17 @@ nav {
 .logo { width: 48px; height: 48px; flex: 0 0 48px; display: flex; align-items: center; justify-content: center; overflow: visible; border-radius: 50%; }
 .logo img { width: 48px; height: 48px; object-fit: contain; display: block; }
 .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.logo { cursor: pointer; transform-origin: center; }
+.logo.logo-animate, .profile.logo-animate { animation: logoClickSpin .75s cubic-bezier(.2,.8,.2,1); }
+@keyframes logoClickSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  35% { transform: rotate(150deg) scale(1.16); }
+  70% { transform: rotate(300deg) scale(.96); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo.logo-animate, .profile.logo-animate { animation: none; }
+}
 
 
 
@@ -874,7 +885,7 @@ html { scroll-behavior: auto !important; }
 
 <nav>
 
-    <div class="logo"><img src="oby-logo.svg" alt="Logo OBY"></div>
+    <div class="logo" id="navbarLogo" role="button" tabindex="0" aria-label="Kembali ke Home dan animasikan logo"><img src="oby-logo.svg" alt="Logo OBY"></div>
 
     <div>
 
@@ -896,7 +907,7 @@ html { scroll-behavior: auto !important; }
 
 <div class="hero" id="home">
 
-    <div class="profile"><img src="oby-logo.svg" alt="Logo OBY"></div>
+    <div class="profile" id="heroLogo" role="button" tabindex="0" aria-label="Putar animasi logo OBY"><img src="oby-logo.svg" alt="Logo OBY"></div>
 
     <div class="tag">WELCOME TO MY WEBSITE</div>
 
@@ -1488,6 +1499,25 @@ document.addEventListener("DOMContentLoaded", () => {
       const rect = card.getBoundingClientRect();
       card.style.setProperty("--pointer-x", ((event.clientX - rect.left) / rect.width * 100) + "%");
       card.style.setProperty("--pointer-y", ((event.clientY - rect.top) / rect.height * 100) + "%");
+    });
+  });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const logos = [document.getElementById("navbarLogo"), document.getElementById("heroLogo")].filter(Boolean);
+  logos.forEach((logo) => {
+    const animate = () => {
+      logo.classList.remove("logo-animate");
+      void logo.offsetWidth;
+      logo.classList.add("logo-animate");
+      logo.addEventListener("animationend", () => logo.classList.remove("logo-animate"), { once: true });
+      if (logo.id === "navbarLogo") document.querySelector("#home")?.scrollIntoView({ behavior: "smooth" });
+    };
+    logo.addEventListener("click", animate);
+    logo.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); animate(); }
     });
   });
 });
