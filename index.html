@@ -893,6 +893,10 @@ h1 span{display:block;background:none;color:var(--accent)}
 .node:nth-child(5){left:87.5%;top:77%}
 .node:nth-child(6){left:19%;top:83.4%}
 @media(prefers-reduced-motion:no-preference){
+ .orbit{transform-origin:220px 220px;animation:orbit 54s linear infinite}
+ .orbit.inner{animation:orbit 27s linear infinite reverse}
+ .map.paused .orbit,.map.paused .pulse{animation-play-state:paused}
+ @keyframes orbit{to{transform:rotate(360deg)}}
  .pulse{animation:signal 5s linear infinite}
  @keyframes signal{to{stroke-dashoffset:-260}}
  html:not(.lenis){scroll-behavior:smooth!important}
@@ -1009,9 +1013,9 @@ body.light .skill-modal-panel :is(h2,p,.skill-modal-label){color:#263652}
   <div class="map">
     <svg aria-hidden="true" viewBox="0 0 440 440" fill="none" stroke="currentColor">
       <defs><path id="links" d="M220 220H115L59 164V99M220 220V115L270 65H345M220 220h100l65 65v54M220 220v92l-55 55H83"/></defs>
-      <circle cx="220" cy="220" r="196" stroke-dasharray="1 6" stroke-width="3"/>
+      <g class="orbit-track"><circle class="orbit" cx="220" cy="220" r="196" stroke-dasharray="1 6" stroke-width="3"/></g>
       <circle cx="220" cy="220" r="144" opacity=".4"/>
-      <circle cx="220" cy="220" r="113" stroke-dasharray="21 8"/>
+      <circle class="orbit inner" cx="220" cy="220" r="113" stroke-dasharray="21 8"/>
       <use href="#links" stroke-width="2"/><use class="pulse" href="#links" stroke="#ffb020" stroke-width="3" stroke-dasharray="12 248"/>
     </svg>
     <div class="profile" id="heroLogo" role="button" tabindex="0" aria-label="Putar animasi logo OBY"><img src="oby-logo.svg" alt="Logo OBY"></div><div aria-hidden="true" class="node"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg></div><div aria-hidden="true" class="node"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6.5h2M6 17.5h2"/></svg></div><div aria-hidden="true" class="node"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg></div><div aria-hidden="true" class="node"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg></div>
@@ -1441,7 +1445,7 @@ document.addEventListener("DOMContentLoaded", () => {
       lerp: 0.095,
       wheelMultiplier: 0.9,
       smoothWheel: true,
-      anchors: true
+      anchors: { lerp: .11 }
     });
 
     lenis.on("scroll", ScrollTrigger.update);
@@ -1450,19 +1454,63 @@ document.addEventListener("DOMContentLoaded", () => {
     window.portfolioLenis = lenis;
   }
 
-  if (!window.gsap || reduceMotion) return;
+  if (reduceMotion) return;
+  const map = document.querySelector(".map");
+  let motion;
+  import("https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm").then(api => {
+    motion = api;
+    if (matchMedia("(pointer:fine)").matches) {
+      api.hover(".skill-card, .projects article, .node", el => {
+        const icon = el.querySelector("svg");
+        api.animate(icon, {scale:1.13, rotate: -6}, {duration:.22});
+        return () => api.animate(icon, {scale:1, rotate:0}, {duration:.22});
+      });
+    }
+    document.querySelectorAll(".filters button, .switch").forEach(button => {
+      button.addEventListener("click", () => api.animate(button,
+        {scale:[1,.94,1.035,1]}, {duration:.32}));
+    });
+  }).catch(() => {}); // Native reveals remain available offline.
 
-  gsap.from(".intro > *, .map", {
-    y: 14, opacity: 0, duration: .55, stagger: .075, ease: "power2.out", clearProps: "transform,opacity"
-  });
   if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      map.classList.toggle("paused", !entry.isIntersecting);
+    }).observe(map);
+
     const observer = new IntersectionObserver(entries => {
+      let index = 0;
       for (const entry of entries) if (entry.isIntersecting) {
-        observer.unobserve(entry.target);
-        entry.target.animate([{opacity: .25, transform: "translateY(14px)"}, {opacity: 1, transform: "translateY(0)"}], {duration: 430, easing: "ease-out"});
+        const el = entry.target;
+        observer.unobserve(el);
+        const delay = Math.min(index++, 3) * .06;
+        const start = el.matches(".section-title") ? "-18px 0px" : "0px 22px";
+        if (motion) {
+          // Individual translate leaves the hover transform independent.
+          motion.animate(el, {opacity:[.15,1], translate:[start,"0px 0px"]},
+            {duration:.52, delay, ease:[.2,.7,.25,1]});
+        } else {
+          el.animate([{opacity:.15,translate:start},{opacity:1,translate:"0 0"}],
+            {duration:520,delay:delay*1000,fill:"backwards",easing:"ease-out"});
+        }
       }
-    }, {rootMargin: "0px 0px 24px"});
-    document.querySelectorAll(".section-title,.about,.card,.certificate-card,.contact .actions").forEach(el => observer.observe(el));
+    }, {rootMargin:"0px 0px -4%"});
+    document.querySelectorAll(".section-title,.about,.card,.filters button,.certificate-card,.contact .subtitle,.contact .actions").forEach(el => observer.observe(el));
+  }
+
+  if (!window.gsap) return;
+  gsap.from(".intro > *, .map > svg, #heroLogo img", {
+    y: 16, opacity: 0, duration: .6, stagger: .075, ease: "power2.out", clearProps: "transform,opacity"
+  });
+  gsap.from(".node", {
+    scale:.45, rotation:-25, opacity:0, delay:.36, stagger:.095,
+    duration:.55, ease:"back.out(1.5)", clearProps:"transform,opacity"
+  });
+  if (window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to(".orbit-track", {
+      svgOrigin:"220 220", rotation:40, ease:"none",
+      scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.35}
+    });
   }
   // Gentle background parallax in the hero.
   const hero = document.querySelector(".hero");
@@ -1523,16 +1571,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
-<script type="module">
-if (matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)").matches) {
-  import("https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm").then(({animate,hover}) => {
-    hover(".skill-card svg, .projects svg", el => {
-      animate(el, {scale:1.12}, {duration:.18});
-      return () => animate(el, {scale:1}, {duration:.18});
-    });
-  }).catch(() => {});
-}
-</script>
+
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const logos = [document.getElementById("navbarLogo"), document.getElementById("heroLogo")].filter(Boolean);
