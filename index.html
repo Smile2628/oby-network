@@ -912,6 +912,10 @@ h1 span{display:block;background:none;color:var(--accent)}
 .projects article:first-child{background-image:radial-gradient(circle at 95% 10%,#608eff29,transparent 70%)}
 .projects small,.projects a{display:inline-block;font:600 13px/1.6 monospace}
 .projects small{margin-bottom:10px}
+.projects details{margin-top:14px}
+.projects summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:600;padding:6px 0}
+.projects details p{margin-top:12px}
+@media print{.projects details{display:none}}
 .projects a{margin-top:18px;text-underline-offset:5px;position:relative;z-index:1}
 .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 28px}
 .filters button{padding:10px 16px}
@@ -1088,11 +1092,41 @@ body.light .skill-modal-panel :is(h2,p,.skill-modal-label){color:#263652}
 </div>
 
 <section id="projects"><h2 class="section-title">My <span>Projects</span></h2><div class="projects">
-<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg><small>JavaScript · Canvas</small><h3>OBY Photobooth</h3><p>Ambil foto dari kamera, pilih bingkai, lalu tambahkan teks dan stiker sebelum menyimpan hasilnya.</p><a href="https://smile2628.github.io/oby-photobooth/">Buka Photobooth ↗︎</a></article>
-<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg><small>Python · Flask · RouterOS API</small><h3>Dashboard OBY Network</h3><p>Memantau trafik WAN dan LAN, beban CPU router, serta perangkat yang terhubung lewat dashboard lokal.</p></article>
-<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg><small>RouterOS · DHCP</small><h3>Hotspot MikroTik</h3><p>Mengatur jaringan Wi-Fi, halaman login hotspot, dan batas bandwidth untuk tiap profil pengguna.</p></article>
-<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6.5h2M6 17.5h2"/></svg><small>Debian 13 · BIND9 · Apache</small><h3>Server Debian</h3><p>Menghubungkan nama domain lokal ke server DNS dan menjalankan dua situs dengan virtual host Apache.</p></article>
-<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg><small>Cisco Packet Tracer · OSPF</small><h3>Jaringan antarkantor</h3><p>Membagi jaringan menjadi lima VLAN, menghubungkan router dengan OSPF, dan membatasi akses server dengan ACL.</p></article></div></section>
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg><small>JavaScript · Canvas</small><h3>OBY Photobooth</h3><p>Ambil foto dari kamera, pilih bingkai, lalu tambahkan teks dan stiker sebelum menyimpan hasilnya.</p>
+  <details>
+    <summary aria-label="Detail proyek OBY Photobooth">Detail proyek</summary>
+    <p>Saya membuat OBY Photobooth supaya orang bisa mengambil dan menghias foto langsung dari browser, tanpa perlu memasang aplikasi atau membuat akun.</p>
+    <p>Pengguna bisa memakai kamera atau memilih foto dari perangkat. Setelah itu, mereka bisa menyusun beberapa foto dalam satu bingkai, memilih filter, lalu menggeser teks dan stiker ke posisi yang diinginkan.</p>
+    <p>Saya menggunakan JavaScript dan Canvas untuk menggabungkan foto, bingkai, dan hiasan menjadi satu gambar. Pengguna bisa melihat hasilnya sebelum menyimpannya.</p>
+  </details><a href="https://smile2628.github.io/oby-photobooth/">Buka Photobooth ↗︎</a></article>
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg><small>Python · Flask · RouterOS API</small><h3>Dashboard OBY Network</h3><p>Memantau trafik WAN dan LAN, beban CPU router, serta perangkat yang terhubung lewat dashboard lokal.</p>
+  <details>
+    <summary aria-label="Detail proyek Dashboard OBY Network">Detail proyek</summary>
+    <p>Saat koneksi terasa lambat, saya ingin tahu apa yang sedang terjadi di jaringan. Karena itu, saya membuat satu halaman untuk melihat kondisi router dan perangkat yang terhubung.</p>
+    <p>Saya menggunakan Python dan Flask untuk membuat dashboard yang bisa dibuka melalui jaringan lokal. Aplikasi ini mengambil data dari router MikroTik melalui RouterOS API, lalu menampilkannya dalam bentuk grafik dan tabel.</p>
+    <p>Misalnya, saat grafik penggunaan internet naik, saya bisa membandingkannya dengan aktivitas di jaringan lokal. Saya juga bisa melihat jumlah pengguna hotspot yang aktif dan seberapa berat kerja prosesor router saat itu.</p>
+  </details></article>
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg><small>RouterOS · DHCP</small><h3>Hotspot MikroTik</h3><p>Mengatur jaringan Wi-Fi, halaman login hotspot, dan batas bandwidth untuk tiap profil pengguna.</p>
+  <details>
+    <summary aria-label="Detail proyek Hotspot MikroTik">Detail proyek</summary>
+    <p>Saya mengatur hotspot agar pengguna perlu masuk dengan akun sebelum bisa memakai internet. Saya juga ingin mengatur kecepatan koneksi sesuai dengan kebutuhan tiap kelompok pengguna.</p>
+    <p>Saat perangkat terhubung ke Wi-Fi, router memberikan alamat IP secara otomatis melalui DHCP. Pengguna kemudian membuka halaman masuk yang saya sesuaikan dan mengisi nama pengguna serta kata sandi.</p>
+    <p>Saya membuat dua profil, yaitu admin dan pengguna biasa. Setiap profil memiliki batas kecepatan sendiri. Dengan cara ini, saya cukup mengubah pengaturan profil jika ingin menyesuaikan kecepatan untuk seluruh kelompok.</p>
+  </details></article>
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6.5h2M6 17.5h2"/></svg><small>Debian 13 · BIND9 · Apache</small><h3>Server Debian</h3><p>Menghubungkan nama domain lokal ke server DNS dan menjalankan dua situs dengan virtual host Apache.</p>
+  <details>
+    <summary aria-label="Detail proyek Server Debian">Detail proyek</summary>
+    <p>Saya membuat dua situs di satu server Debian untuk mempelajari cara kerja alamat web. Tujuannya agar saya bisa membuka situs dari komputer lain di jaringan lokal tanpa harus mengingat alamat IP server.</p>
+    <p>Di VirtualBox, saya menyiapkan dua mesin virtual. Satu mesin berfungsi sebagai server dan satu lagi sebagai komputer untuk menguji akses. Saya menggunakan BIND9 sebagai layanan DNS yang menerjemahkan nama situs menjadi alamat IP.</p>
+    <p>Di Apache, saya memisahkan pengaturan untuk situs portofolio dan situs sekolah dengan fitur virtual host. Saat saya membuka masing-masing alamat dari komputer uji, Apache menampilkan halaman yang sesuai.</p>
+  </details></article>
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg><small>Cisco Packet Tracer · OSPF</small><h3>Jaringan antarkantor</h3><p>Membagi jaringan menjadi lima VLAN, menghubungkan router dengan OSPF, dan membatasi akses server dengan ACL.</p>
+  <details>
+    <summary aria-label="Detail proyek Jaringan antarkantor">Detail proyek</summary>
+    <p>Saya membuat simulasi jaringan kantor pusat dan cabang di Cisco Packet Tracer. Tantangannya adalah menghubungkan kedua kantor sambil memastikan setiap bagian hanya bisa membuka layanan yang sesuai dengan tugasnya.</p>
+    <p>Saya membagi jaringan menjadi lima kelompok menggunakan VLAN, yaitu karyawan, keuangan, sumber daya manusia, direksi, dan server. Saya juga mengatur OSPF agar router bisa saling bertukar informasi tentang jalur menuju jaringan lain.</p>
+    <p>Untuk membatasi akses, saya membuat daftar aturan yang disebut ACL. Contohnya, semua bagian bisa membuka situs internal, tetapi hanya bagian keuangan yang bisa mengakses server keuangan. Saya menguji aturan ini dari komputer di beberapa bagian.</p>
+  </details></article></div></section>
 <section id="certificates">
 
     <h2 class="section-title">My <span>Certificates</span></h2>
