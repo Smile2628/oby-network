@@ -867,19 +867,111 @@ html { scroll-behavior: auto !important; }
   .aq-cursor, .aq-cursor-ring { display: none !important; }
 }
 
-</style>
+body{--accent:#ffb633;--muted:#b6c2dc;--edge:#829cd53d;--panel:#111a33;background:#080e21}
+body.light{--accent:#895100;--muted:#445573;--edge:#253f7838;--panel:#fff}
+nav{padding:13px 7%;backdrop-filter:none;background:#080e21fa}
+.switch,.filters button,.node{background:var(--panel);border:1px solid var(--edge);border-radius:40px;color:inherit;display:grid;place-items:center}
+.switch{width:40px;height:40px}
+nav a:hover,body.light nav a:hover,.section-title span,.tag,.skill-hint,.projects a,.card small{color:var(--accent)}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;text-align:left;padding:110px 8% 55px;background:radial-gradient(ellipse at 76% 50%,#255dcc27,transparent 48%),linear-gradient(#799df309 1px,transparent 1px),linear-gradient(90deg,#799df309 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}
+.tag{font:600 13px monospace;letter-spacing:.23em;display:flex;align-items:center;gap:13px}
+.tag:before{content:"";width:36px;height:2px;background:currentColor}
+h1{font-size:clamp(56px,7.6vw,124px);letter-spacing:-.065em;line-height:.99;margin-bottom:24px}
+h1 span{display:block;background:none;color:var(--accent)}
+.subtitle{font-size:clamp(16px,1.38vw,21px);color:var(--muted);max-width:475px}
+.intro .actions{justify-content:start}
+.btn{background:#ffb633;color:#09102a;font:600 14px Arial;text-decoration:none;transition:box-shadow .2s;display:inline-flex;align-items:center;justify-content:center}
+.btn-outline{background:transparent;color:inherit;border-color:var(--edge)}
+.btn:hover{box-shadow:0 5px 20px #ffaf191f}
+.map{position:relative;width:min(100%,550px);margin:auto;aspect-ratio:1;display:grid;place-items:center;color:#6987c7}
+.map>svg{position:absolute;width:100%;inset:0}
+.profile{width:40%;height:auto;margin:0;position:relative;cursor:pointer;animation:none}
+.node{position:absolute;width:12%;aspect-ratio:1;translate:-50% -50%;color:var(--accent)}
+.node svg{width:52%}
+.node:nth-child(3){left:13.4%;top:22.5%}
+.node:nth-child(4){left:78.4%;top:14.8%}
+.node:nth-child(5){left:87.5%;top:77%}
+.node:nth-child(6){left:19%;top:83.4%}
+@media(prefers-reduced-motion:no-preference){
+ .pulse{animation:signal 5s linear infinite}
+ @keyframes signal{to{stroke-dashoffset:-260}}
+ html:not(.lenis){scroll-behavior:smooth!important}
+}
+.card,.certificate-card,.btn,.hero .tag{will-change:auto}
+.card,.certificate-card{background:var(--panel);border-color:var(--edge);transition:transform .24s,border-color .24s,box-shadow .24s}
+.card h3{color:inherit;font-size:21px}
+.card>svg{width:32px;display:block;color:var(--accent);margin-bottom:24px}
+.card p,.about,footer{color:var(--muted)}
+.projects{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.projects article{grid-column:span 2}
+.projects article:nth-child(-n+2){grid-column:span 3}
+.projects article:first-child{background-image:radial-gradient(circle at 95% 10%,#608eff29,transparent 70%)}
+.projects small,.projects a{display:inline-block;font:600 13px/1.6 monospace}
+.projects small{margin-bottom:10px}
+.projects a{margin-top:18px;text-underline-offset:5px;position:relative;z-index:1}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.filters button{padding:10px 16px}
+.filters [aria-pressed=true]{color:#09102a;background:#ffb633}
+.certificate-grid{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}
+.skill-modal-panel{overscroll-behavior:contain}
+body.light .skill-modal-panel :is(h2,p,.skill-modal-label){color:#263652}
+@media(max-width:850px){
+ .hero{display:flex;flex-direction:column-reverse;text-align:center;gap:20px;padding:108px 5% 48px}
+ .intro .actions,.tag{justify-content:center}
+ .map{width:min(58vw,275px);margin:0}
+ h1{font-size:clamp(34px,9vw,62px)}
+ h1 span{display:inline}
+ .projects{grid-template-columns:1fr}
+ .projects article:nth-child(n){grid-column:auto}
+ nav{padding:10px 4%}
+ nav a{margin:0;font-size:12px}
+ nav>div:nth-child(2){display:flex;gap:2vw}
+ section{padding:94px 6% 18px}
+ .contact{padding-bottom:76px}
+}
+@media(max-width:600px){
+ nav{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 4% 10px}
+ nav>div:nth-child(2){grid-row:2;grid-column:1/-1;justify-content:space-between;gap:0}
+ .logo,.switch{width:35px;height:35px}
+ nav a{font-size:clamp(10px,3vw,13px);padding:4px 0}
+ .actions{gap:9px}
+ .btn{font-size:13px;padding:14px}
+ .filters button{padding:9px;font-size:12px}
+ .certificate-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .certificate-info{overflow-wrap:anywhere}
+ .card{padding:23px}
+}
+@media print{
+ @page{size:A4;margin:16mm}
+ body,body.light{background:white;color:#142347;--accent:#23447c;--muted:#273956}
+ nav,.map,.actions,.tag,#certificates,.skill-hint,.card>svg,.card:after,.projects a,footer,.aq-cursor,.aq-cursor-ring,.skill-modal,.lightbox,.contact .subtitle{display:none!important}
+ .hero,section,.contact{min-height:0;display:block;background:none;text-align:left;padding:0;margin:0 0 18px}
+ h1,h1 span{display:inline;font-size:30pt;letter-spacing:-1px}
+ .about,.subtitle,.card p,.projects small{font-size:10pt!important;line-height:1.4;text-align:left;max-width:none;margin:4px 0}
+ .section-title{font-size:15pt;text-align:left;margin:12px 0;border-bottom:1px solid #bbc}
+ .cards,.projects{display:block}
+ .card,.projects article{display:block;padding:0;margin:0 0 12px;background:none!important;border:none;border-radius:0}
+ .card h3{font-size:11pt;margin:0}
+ .projects small{float:right;margin:0}
+ .contact h2{display:none}
+ .contact:after{content:"GitHub   github.com/Smile2628     •     smile2628.github.io/oby-network/";font-size:10pt}
+ *{opacity:1!important;transform:none!important;animation:none!important}
+}
+
+</style><link rel="icon" href="oby-logo.svg">
 
 <!-- Animation libraries: GSAP + ScrollTrigger + Lenis -->
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
 
 </head>
 
 
 
 <body>
+<script>try { document.body.classList.toggle('light',localStorage.getItem('oby-theme')==='light') } catch {}</script>
 
 
 
@@ -895,44 +987,37 @@ html { scroll-behavior: auto !important; }
 
         <a href="#skills">Skills</a>
 
+        <a href="#projects">Projects</a>
         <a href="#certificates">Sertifikat</a>
 
         <a href="#contact">Contact</a>
 
     </div>
 
+<button class="switch" aria-label="Ubah tema" onclick="gantiTema()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button>
 </nav>
 
 
 
 <div class="hero" id="home">
 
-    <div class="profile" id="heroLogo" role="button" tabindex="0" aria-label="Putar animasi logo OBY"><img src="oby-logo.svg" alt="Logo OBY"></div>
-
-    <div class="tag">WELCOME TO MY WEBSITE</div>
-
-
-
-    <h1>I'm <span>Ahmad Qurthuby</span></h1>
-
-
-
-    <p class="subtitle">
-
-        Student of TJKT | Technology Enthusiast<br>
-
-        Exploring technology, networking, and web development.
-
-    </p>
-
-
-
-
-
+    <div class="intro">
+    <div class="tag">OBY NETWORK</div>
+    <h1>Ahmad <span>Qurthuby</span></h1>
+    <p class="subtitle">Pelajar TJKT yang membangun jaringan, mengelola server Linux, dan membuat aplikasi web.</p>
+    <div class="actions"><a href="#projects" class="btn">Lihat proyek ↓</a><button class="btn btn-outline" onclick="window.print()">Cetak / Simpan CV</button></div>
+  </div>
+  <div class="map">
+    <svg aria-hidden="true" viewBox="0 0 440 440" fill="none" stroke="currentColor">
+      <defs><path id="links" d="M220 220H115L59 164V99M220 220V115L270 65H345M220 220h100l65 65v54M220 220v92l-55 55H83"/></defs>
+      <circle cx="220" cy="220" r="196" stroke-dasharray="1 6" stroke-width="3"/>
+      <circle cx="220" cy="220" r="144" opacity=".4"/>
+      <circle cx="220" cy="220" r="113" stroke-dasharray="21 8"/>
+      <use href="#links" stroke-width="2"/><use class="pulse" href="#links" stroke="#ffb020" stroke-width="3" stroke-dasharray="12 248"/>
+    </svg>
+    <div class="profile" id="heroLogo" role="button" tabindex="0" aria-label="Putar animasi logo OBY"><img src="oby-logo.svg" alt="Logo OBY"></div><div aria-hidden="true" class="node"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg></div><div aria-hidden="true" class="node"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6.5h2M6 17.5h2"/></svg></div><div aria-hidden="true" class="node"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg></div><div aria-hidden="true" class="node"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg></div>
+  </div>
 </div>
-
-
-
 <section id="about">
 
     <h2 class="section-title">About <span>Me</span></h2>
@@ -966,19 +1051,19 @@ html { scroll-behavior: auto !important; }
     <div class="cards">
 
         <button class="card skill-card" type="button" onclick="bukaSkill('networking')" aria-haspopup="dialog" aria-controls="skillModal">
-            <h3>Networking</h3>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg><h3>Networking</h3>
             <p>Mempelajari IP Address, DHCP, DNS, routing, dan konfigurasi jaringan.</p>
             <span class="skill-hint">Klik untuk selengkapnya</span>
         </button>
 
         <button class="card skill-card" type="button" onclick="bukaSkill('linux')" aria-haspopup="dialog" aria-controls="skillModal">
-            <h3>Linux Server</h3>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6.5h2M6 17.5h2"/></svg><h3>Linux Server</h3>
             <p>Mempelajari Debian Server, Apache, SSH, FTP, dan Samba.</p>
             <span class="skill-hint">Klik untuk selengkapnya</span>
         </button>
 
         <button class="card skill-card" type="button" onclick="bukaSkill('web')" aria-haspopup="dialog" aria-controls="skillModal">
-            <h3>Web Development</h3>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg><h3>Web Development</h3>
             <p>Mengenal HTML, CSS, JavaScript, dan pembuatan website.</p>
             <span class="skill-hint">Klik untuk selengkapnya</span>
         </button>
@@ -988,7 +1073,7 @@ html { scroll-behavior: auto !important; }
 </section>
 
 <div class="skill-modal" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle" onclick="tutupSkill(event)">
-    <div class="skill-modal-panel">
+    <div class="skill-modal-panel" data-lenis-prevent>
         <button class="skill-modal-close" type="button" aria-label="Tutup" onclick="tutupSkill()">×</button>
         <div class="skill-modal-label">AREA OF INTEREST</div>
         <h2 id="skillModalTitle"></h2>
@@ -999,6 +1084,12 @@ html { scroll-behavior: auto !important; }
     </div>
 </div>
 
+<section id="projects"><h2 class="section-title">My <span>Projects</span></h2><div class="projects">
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg><small>JavaScript · Canvas</small><h3>OBY Photobooth</h3><p>Ambil foto dari kamera, pilih bingkai, lalu tambahkan teks dan stiker sebelum menyimpan hasilnya.</p><a href="https://smile2628.github.io/oby-photobooth/">Buka Photobooth ↗︎</a></article>
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg><small>Python · Flask · RouterOS API</small><h3>Dashboard OBY Network</h3><p>Memantau trafik WAN dan LAN, beban CPU router, serta perangkat yang terhubung lewat dashboard lokal.</p></article>
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg><small>RouterOS · DHCP</small><h3>Hotspot MikroTik</h3><p>Mengatur jaringan Wi-Fi, halaman login hotspot, dan batas bandwidth untuk tiap profil pengguna.</p></article>
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6.5h2M6 17.5h2"/></svg><small>Debian 13 · BIND9 · Apache</small><h3>Server Debian</h3><p>Menghubungkan nama domain lokal ke server DNS dan menjalankan dua situs dengan virtual host Apache.</p></article>
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg><small>Cisco Packet Tracer · OSPF</small><h3>Jaringan antarkantor</h3><p>Membagi jaringan menjadi lima VLAN, menghubungkan router dengan OSPF, dan membatasi akses server dengan ACL.</p></article></div></section>
 <section id="certificates">
 
     <h2 class="section-title">My <span>Certificates</span></h2>
@@ -1015,13 +1106,14 @@ html { scroll-behavior: auto !important; }
 
 
 
-    <div class="certificate-grid">
+    <div class="filters" role="group" aria-label="Filter sertifikat"><button aria-pressed="true">Semua</button><button aria-pressed="false">Teknologi</button><button aria-pressed="false">Prestasi</button><button aria-pressed="false">Olahraga</button></div>
+<div class="certificate-grid">
 
 
 
-        <div class="certificate-card" onclick="bukaSertifikat(this)">
+        <div class="certificate-card" role="button" tabindex="0" data-cat="2" onclick="bukaSertifikat(this)">
 
-            <img src="https://cdn.corenexis.com/f/eND003Rt.png" alt="Sertifikat 1" loading="lazy">
+            <img src="https://cdn.corenexis.com/f/eND003Rt.png" alt="Sertifikat 1" loading="lazy" decoding="async">
 
             <div class="certificate-info">
 
@@ -1035,9 +1127,9 @@ html { scroll-behavior: auto !important; }
 
 
 
-        <div class="certificate-card" onclick="bukaSertifikat(this)">
+        <div class="certificate-card" role="button" tabindex="0" data-cat="1" onclick="bukaSertifikat(this)">
 
-            <img src="https://cdn.corenexis.com/f/6sQ64L14.png" alt="Gemini Certified Student K12" loading="lazy">
+            <img src="https://cdn.corenexis.com/f/6sQ64L14.png" alt="Gemini Certified Student K12" loading="lazy" decoding="async">
 
             <div class="certificate-info">
 
@@ -1051,9 +1143,9 @@ html { scroll-behavior: auto !important; }
 
 
 
-        <div class="certificate-card" onclick="bukaSertifikat(this)">
+        <div class="certificate-card" role="button" tabindex="0" data-cat="1" onclick="bukaSertifikat(this)">
 
-            <img src="https://cdn.corenexis.com/f/FShTX3Px.png" alt="Sertifikat Cybersecurity" loading="lazy">
+            <img src="https://cdn.corenexis.com/f/FShTX3Px.png" alt="Sertifikat Cybersecurity" loading="lazy" decoding="async">
 
             <div class="certificate-info">
 
@@ -1067,9 +1159,9 @@ html { scroll-behavior: auto !important; }
 
 
 
-        <div class="certificate-card" onclick="bukaSertifikat(this)">
+        <div class="certificate-card" role="button" tabindex="0" data-cat="1" onclick="bukaSertifikat(this)">
 
-            <img src="https://cdn.corenexis.com/f/de0EzkBW.png" alt="Cisco Introduction to Cybersecurity" loading="lazy">
+            <img src="https://cdn.corenexis.com/f/de0EzkBW.png" alt="Cisco Introduction to Cybersecurity" loading="lazy" decoding="async">
 
             <div class="certificate-info">
 
@@ -1083,9 +1175,9 @@ html { scroll-behavior: auto !important; }
 
 
 
-        <div class="certificate-card" onclick="bukaSertifikat(this)">
+        <div class="certificate-card" role="button" tabindex="0" data-cat="2" onclick="bukaSertifikat(this)">
 
-            <img src="https://cdn.corenexis.com/f/CLKlJpnO.png" alt="Piagam Peringkat Nasional" loading="lazy">
+            <img src="https://cdn.corenexis.com/f/CLKlJpnO.png" alt="Piagam Peringkat Nasional" loading="lazy" decoding="async">
 
             <div class="certificate-info">
 
@@ -1099,9 +1191,9 @@ html { scroll-behavior: auto !important; }
 
 
 
-        <div class="certificate-card" onclick="bukaSertifikat(this)">
+        <div class="certificate-card" role="button" tabindex="0" data-cat="2" onclick="bukaSertifikat(this)">
 
-            <img src="https://cdn.corenexis.com/f/YkiyI1b6.png" alt="Medali Perak" loading="lazy">
+            <img src="https://cdn.corenexis.com/f/YkiyI1b6.png" alt="Medali Perak" loading="lazy" decoding="async">
 
             <div class="certificate-info">
 
@@ -1115,9 +1207,9 @@ html { scroll-behavior: auto !important; }
 
 
 
-        <div class="certificate-card" onclick="bukaSertifikat(this)">
+        <div class="certificate-card" role="button" tabindex="0" data-cat="2" onclick="bukaSertifikat(this)">
 
-            <img src="https://cdn.corenexis.com/f/g7amq0SW.png" alt="Medali Emas" loading="lazy">
+            <img src="https://cdn.corenexis.com/f/g7amq0SW.png" alt="Medali Emas" loading="lazy" decoding="async">
 
             <div class="certificate-info">
 
@@ -1131,9 +1223,9 @@ html { scroll-behavior: auto !important; }
 
 
 
-        <div class="certificate-card" onclick="bukaSertifikat(this)">
+        <div class="certificate-card" role="button" tabindex="0" data-cat="3" onclick="bukaSertifikat(this)">
 
-            <img src="https://cdn.corenexis.com/f/aN4cEIth.jpeg" alt="Pocari Sweat Run 3K" loading="lazy">
+            <img src="https://cdn.corenexis.com/f/aN4cEIth.jpeg" alt="Pocari Sweat Run 3K" loading="lazy" decoding="async">
 
             <div class="certificate-info">
 
@@ -1147,9 +1239,9 @@ html { scroll-behavior: auto !important; }
 
 
 
-        <div class="certificate-card" onclick="bukaSertifikat(this)">
+        <div class="certificate-card" role="button" tabindex="0" data-cat="1" onclick="bukaSertifikat(this)">
 
-            <img src="https://cdn.corenexis.com/f/B35u58tx.jpeg" alt="Computer Training Activities" loading="lazy">
+            <img src="https://cdn.corenexis.com/f/B35u58tx.jpeg" alt="Computer Training Activities" loading="lazy" decoding="async">
 
             <div class="certificate-info">
 
@@ -1161,10 +1253,10 @@ html { scroll-behavior: auto !important; }
 
         </div>
 
-        <div class="certificate-card" onclick="bukaSertifikat(this)">
+        <div class="certificate-card" role="button" tabindex="0" data-cat="2" onclick="bukaSertifikat(this)">
             <img src="https://raw.githubusercontent.com/Smile2628/portfolio-ahmad-qurthuby/main/sertifikat/sertifikat-peringkat-nasional.jpg"
                  alt="Sertifikat Peringkat 1240 Peserta Terbaik Nasional"
-                 loading="lazy">
+                 loading="lazy" decoding="async">
             <div class="certificate-info">
                 <h3>Peringkat 1240 Nasional</h3>
                 <p>Sertifikat Penghargaan — Penerbit Online Indonesia</p>
@@ -1198,13 +1290,14 @@ html { scroll-behavior: auto !important; }
 
     <p class="subtitle">
 
-        Terima kasih sudah mengunjungi website saya!
+        Lihat kode proyek saya atau hubungi saya lewat profil GitHub.
 
     </p>
 
 
 
     <div class="actions">
+        <a class="btn" href="https://github.com/Smile2628">GitHub @Smile2628 ↗︎</a>
         <button class="btn btn-outline" onclick="gantiTema()">
 
             Ubah Tema
@@ -1231,6 +1324,18 @@ html { scroll-behavior: auto !important; }
 
 <script>
 
+const filters = document.querySelectorAll(".filters button");
+const certificates = document.querySelectorAll(".certificate-card");
+filters.forEach((button, index) => button.onclick = () => {
+    filters.forEach(item => item.setAttribute("aria-pressed", item === button));
+    certificates.forEach(card => card.hidden = index !== 0 && Number(card.dataset.cat) !== index);
+    window.portfolioLenis?.resize();
+});
+certificates.forEach(card => {
+    card.onkeydown = event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); card.click(); }
+    };
+});
 const skillDetails = {
     networking: {
         title: "Networking",
@@ -1274,7 +1379,8 @@ function tutupSkill(event) {
 
 function gantiTema() {
 
-    document.body.classList.toggle("light");
+    const light = document.body.classList.toggle("light");
+    try { localStorage.setItem("oby-theme", light ? "light" : "dark"); } catch {}
 
 }
 
@@ -1334,11 +1440,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Lenis smooth scroll, synchronized with GSAP ScrollTrigger.
-  if (window.Lenis && window.gsap && window.ScrollTrigger && !reduceMotion) {
+  if (window.Lenis && window.gsap && window.ScrollTrigger && matchMedia("(pointer: fine)").matches && !reduceMotion) {
     gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({
-      duration: 1.1,
+      lerp: 0.095,
+      wheelMultiplier: 0.9,
       smoothWheel: true,
       anchors: true
     });
@@ -1351,100 +1458,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!window.gsap || reduceMotion) return;
 
-  // Hero entrance.
-  const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
-  intro
-    .from(".profile", { y: 28, scale: 0.82, autoAlpha: 0, duration: 0.8 })
-    .from(".tag", { y: 18, autoAlpha: 0, duration: 0.55 }, "-=0.42")
-    .from(".hero h1", { y: 24, autoAlpha: 0, duration: 0.7 }, "-=0.3")
-    .from(".hero .subtitle", { y: 18, autoAlpha: 0, duration: 0.6 }, "-=0.35")
-    .from(".hero .actions", { y: 16, autoAlpha: 0, duration: 0.55 }, "-=0.3");
-
-  // Reveal section headings and content as they enter the viewport.
-  gsap.utils.toArray("section .section-title").forEach((heading) => {
-    gsap.from(heading, {
-      y: 28,
-      autoAlpha: 0,
-      duration: 0.7,
-      ease: "power3.out",
-      scrollTrigger: { trigger: heading, start: "top 88%", once: true }
-    });
+  gsap.from(".intro > *, .map", {
+    y: 14, opacity: 0, duration: .55, stagger: .075, ease: "power2.out", clearProps: "transform,opacity"
   });
-
-  gsap.utils.toArray("#skills .card, #certificates .certificate-card").forEach((card) => {
-    gsap.from(card, {
-      y: 38,
-      autoAlpha: 0,
-      duration: 0.65,
-      ease: "power2.out",
-      scrollTrigger: { trigger: card, start: "top 92%", once: true }
-    });
-  });
-
-  gsap.from(".about", {
-    y: 24,
-    autoAlpha: 0,
-    duration: 0.8,
-    ease: "power2.out",
-    scrollTrigger: { trigger: ".about", start: "top 88%", once: true }
-  });
-
-  gsap.from(".contact .actions", {
-    y: 22,
-    autoAlpha: 0,
-    duration: 0.65,
-    ease: "power2.out",
-    scrollTrigger: { trigger: ".contact", start: "top 82%", once: true }
-  });
-});
-</script>
-
-
-<!-- Motion: micro-interactions for buttons -->
-<script type="module">
-  import { animate, hover } from "https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm";
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (!reduceMotion) {
-    hover(".btn", (element) => {
-      animate(element, { scale: 1.045 }, { type: "spring", stiffness: 420, damping: 22 });
-      return () => animate(element, { scale: 1 }, { duration: 0.22, ease: "easeOut" });
-    });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        observer.unobserve(entry.target);
+        entry.target.animate([{opacity: .25, transform: "translateY(14px)"}, {opacity: 1, transform: "translateY(0)"}], {duration: 430, easing: "ease-out"});
+      }
+    }, {rootMargin: "0px 0px 24px"});
+    document.querySelectorAll(".section-title,.about,.card,.certificate-card,.contact .actions").forEach(el => observer.observe(el));
   }
-</script>
-
-
-<!-- Premium GSAP effects: text reveal, parallax, magnetic buttons, and cursor -->
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!window.gsap || reduceMotion) return;
-
-  // Safe hero headline reveal: animate the existing markup without rewriting text.
-  const headline = document.querySelector(".hero h1");
-  if (headline) {
-    const name = headline.querySelector("span");
-    gsap.from(headline, {
-      y: 26,
-      autoAlpha: 0,
-      duration: 0.8,
-      ease: "power3.out",
-      delay: 0.15,
-      clearProps: "transform"
-    });
-    if (name) {
-      gsap.from(name, {
-        y: 18,
-        autoAlpha: 0,
-        duration: 0.85,
-        ease: "power3.out",
-        delay: 0.3,
-        clearProps: "transform"
-      });
-    }
-  }
-
   // Gentle background parallax in the hero.
   const hero = document.querySelector(".hero");
   if (hero && window.matchMedia("(pointer: fine)").matches) {
@@ -1452,10 +1477,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const rect = hero.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width - 0.5;
       const y = (event.clientY - rect.top) / rect.height - 0.5;
-      gsap.to(".profile", { x: x * 10, y: y * 8, duration: 0.6, ease: "power2.out", overwrite: true });
+      gsap.to(".map", { x: x * 10, y: y * 8, duration: 0.6, ease: "power2.out", overwrite: true });
     });
     hero.addEventListener("pointerleave", () => {
-      gsap.to(".profile", { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.5)" });
+      gsap.to(".map", { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.5)" });
     });
   }
 
@@ -1466,7 +1491,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const rect = button.getBoundingClientRect();
         const dx = event.clientX - rect.left - rect.width / 2;
         const dy = event.clientY - rect.top - rect.height / 2;
-        gsap.to(button, { x: dx * 0.12, y: dy * 0.16, duration: 0.35, ease: "power2.out" });
+        gsap.to(button, { x: dx * 0.12, y: dy * 0.16, duration: 0.35, overwrite: "auto", ease: "power2.out" });
       });
       button.addEventListener("pointerleave", () => {
         gsap.to(button, { x: 0, y: 0, duration: 0.6, ease: "elastic.out(1, 0.45)" });
@@ -1504,6 +1529,16 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+<script type="module">
+if (matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)").matches) {
+  import("https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm").then(({animate,hover}) => {
+    hover(".skill-card svg, .projects svg", el => {
+      animate(el, {scale:1.12}, {duration:.18});
+      return () => animate(el, {scale:1}, {duration:.18});
+    });
+  }).catch(() => {});
+}
+</script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const logos = [document.getElementById("navbarLogo"), document.getElementById("heroLogo")].filter(Boolean);
@@ -1513,7 +1548,10 @@ document.addEventListener("DOMContentLoaded", () => {
       void logo.offsetWidth;
       logo.classList.add("logo-animate");
       logo.addEventListener("animationend", () => logo.classList.remove("logo-animate"), { once: true });
-      if (logo.id === "navbarLogo") document.querySelector("#home")?.scrollIntoView({ behavior: "smooth" });
+      if (logo.id === "navbarLogo") {
+        if (window.portfolioLenis) window.portfolioLenis.scrollTo(0);
+        else window.scrollTo({top:0, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+      }
     };
     logo.addEventListener("click", animate);
     logo.addEventListener("keydown", (event) => {
@@ -1526,6 +1564,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </body>
 
 </html>
+
 
 
 
