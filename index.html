@@ -925,7 +925,14 @@ h1 span{display:block;background:none;color:var(--accent)}
 .project-body :is(img,svg){width:100%;height:auto;display:block;border-radius:12px}
 .project-visual{overflow:auto;overscroll-behavior-x:contain;border-radius:12px}
 .project-visual.expanded :is(img,svg){width:clamp(680px,175%,1200px)}
-.project-zoom{color:var(--accent);font-weight:bold;background:transparent;padding:10px 0;cursor:pointer!important}
+.project-body figure{display:grid;grid-template-columns:minmax(0,1fr) 40px;column-gap:10px}
+.project-body .project-visual{grid-area:1/1/2/3}
+.project-body figcaption{grid-area:2/1}
+.project-zoom{grid-area:2/2;margin-top:6px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#08152bee;color:white;cursor:pointer!important;box-shadow:0 1px 6px #0003}
+.project-zoom::before{content:"";width:13px;height:13px;border:2px solid;border-radius:50%;transform:translate(-2px,-2px)}
+.project-zoom::after{content:"";position:absolute;width:9px;height:2px;transform:translate(7px,7px) rotate(45deg);background:currentColor}
+.project-zoom span{position:absolute;width:9px;height:2px;background:currentColor;transform:translate(-2px,-2px)}
+.project-zoom[aria-pressed=false] span::after{content:"";display:block;width:100%;height:100%;background:currentColor;transform:rotate(90deg)}
 .project-body figcaption{font-size:13px;line-height:1.5;color:var(--muted);margin:8px 0 18px}
 .project-body p{margin-top:13px;font-size:16px;line-height:1.7}
 .project-body a{display:inline-block;margin-top:20px;color:var(--accent);cursor:pointer!important}
@@ -977,7 +984,7 @@ body.light .skill-modal-panel :is(h2,p,.skill-modal-label){color:#263652}
  .card h3{font-size:11pt;margin:0}
  .projects small{float:right;margin:0}
  .contact h2{display:none}
- .contact:after{content:"GitHub   github.com/Smile2628     •     smile2628.github.io/oby-network/";font-size:10pt}
+ .contact:after{content:"Portofolio   smile2628.github.io/oby-network/";font-size:10pt}
  *{opacity:1!important;transform:none!important;animation:none!important}
 }
 
@@ -1346,18 +1353,13 @@ body.light .skill-modal-panel :is(h2,p,.skill-modal-label){color:#263652}
 
     <p class="subtitle">
 
-        Lihat kode proyek saya atau hubungi saya lewat profil GitHub.
+        Saya terbuka untuk berdiskusi tentang jaringan, server, dan pengembangan web.
 
     </p>
 
 
 
-    <div class="actions">
-        <a class="btn" href="https://github.com/Smile2628">GitHub @Smile2628 ↗︎</a>
-
-    </div>
-
-</section>
+    </section>
 
 
 
@@ -1391,10 +1393,12 @@ document.querySelectorAll(".projects article").forEach(card => {
         const zoom = document.createElement("button");
         zoom.type = "button";
         zoom.className = "project-zoom";
-        zoom.textContent = "Perbesar gambar";
+        zoom.setAttribute("aria-label", "Zoom gambar");
+        zoom.setAttribute("aria-pressed", "false");
+        zoom.append(document.createElement("span"));
         zoom.onclick = () => {
             const large = visual.classList.toggle("expanded");
-            zoom.textContent = large ? "Perkecil gambar" : "Perbesar gambar";
+            zoom.setAttribute("aria-pressed", String(large));
             visual.scrollLeft = (visual.scrollWidth - visual.clientWidth) / 2;
         };
         figure.prepend(zoom, visual);
