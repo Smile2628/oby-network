@@ -925,6 +925,7 @@ h1 span{display:block;background:none;color:var(--accent)}
 .project-body :is(img,svg){width:100%;height:auto;display:block;border-radius:12px}
 .project-visual{overflow:auto;overscroll-behavior-x:contain;border-radius:12px}
 .project-visual.expanded :is(img,svg){width:clamp(680px,175%,1200px)}
+.project-visual.expanded img[src^="projects/"]{width:var(--capture-width);max-width:none}
 .project-body figure{display:grid;grid-template-columns:minmax(0,1fr) 40px;column-gap:10px}
 .project-body .project-visual{grid-area:1/1/2/3}
 .project-body figcaption{grid-area:2/1}
@@ -1123,33 +1124,33 @@ body.light .skill-modal-panel :is(h2,p,.skill-modal-label){color:#263652}
     <p>Pengguna bisa memakai kamera atau memilih foto dari perangkat. Setelah itu, mereka bisa menyusun beberapa foto dalam satu bingkai, memilih filter, lalu menggeser teks dan stiker ke posisi yang diinginkan.</p>
     <p>Saya menggunakan JavaScript dan Canvas untuk menggabungkan foto, bingkai, dan hiasan menjadi satu gambar. Pengguna bisa melihat hasilnya sebelum menyimpannya.</p>
   </template><a href="https://smile2628.github.io/oby-photobooth/">Buka Photobooth ↗︎</a></article>
-<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg><small>Python · Flask · RouterOS API</small><h3>Dashboard OBY Network</h3><p>Memantau trafik WAN dan LAN, beban CPU router, serta perangkat yang terhubung lewat dashboard lokal.</p>
-  <button type="button" class="project-open" aria-haspopup="dialog" aria-controls="projectDialog" aria-label="Detail proyek Dashboard OBY Network">Detail proyek <span aria-hidden="true">↗︎</span></button>
-  <template><figure><img src="projects/oby-dashboard.webp" width="768" height="512" alt="Dashboard OBY Network dengan grafik trafik dan daftar perangkat. Angka di layar hanya contoh."><figcaption>Ilustrasi AI · Dashboard OBY Network dengan grafik trafik dan daftar perangkat. Angka di layar hanya contoh.</figcaption></figure>
-    <p>Saat koneksi terasa lambat, saya ingin tahu apa yang sedang terjadi di jaringan. Karena itu, saya membuat satu halaman untuk melihat kondisi router dan perangkat yang terhubung.</p>
-    <p>Saya menggunakan Python dan Flask untuk membuat dashboard yang bisa dibuka melalui jaringan lokal. Aplikasi ini mengambil data dari router MikroTik melalui RouterOS API, lalu menampilkannya dalam bentuk grafik dan tabel.</p>
-    <p>Misalnya, saat grafik penggunaan internet naik, saya bisa membandingkannya dengan aktivitas di jaringan lokal. Saya juga bisa melihat jumlah pengguna hotspot yang aktif dan seberapa berat kerja prosesor router saat itu.</p>
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg><small>Python · Flask · RouterOS API</small><h3>Dashboard OBY Network</h3><p>Saya membuat dashboard lokal untuk memantau perangkat, pengguna hotspot, dan trafik jaringan MikroTik.</p>
+<button type="button" class="project-open" aria-haspopup="dialog" aria-controls="projectDialog" aria-label="Detail proyek Dashboard OBY Network">Detail proyek <span aria-hidden="true">↗︎</span></button>
+  <template><figure><img src="projects/monitoring-oby.webp" width="1900" height="940" alt="Dashboard OBY Network menampilkan ringkasan router serta grafik WAN dan LAN."><figcaption>Saat gambar diambil, router mendeteksi 3 perangkat dan 2 sesi hotspot aktif. Beban CPU saat itu 3%.</figcaption></figure>
+    <p>Saat internet terasa lambat, saya ingin bisa melihat kondisi jaringan dari satu halaman. Saya membuat dashboard ini dengan Python dan Flask. Data dari router MikroTik masuk melalui RouterOS API.</p>
+    <p>Di bagian atas, saya bisa melihat jumlah perangkat yang terhubung, sesi hotspot yang aktif, jumlah antarmuka jaringan, dan beban prosesor router. Saya memisahkan jumlah perangkat dan sesi karena perangkat yang tersambung ke Wi-Fi belum tentu sudah masuk ke hotspot.</p>
+    <p>Dua grafik di bawahnya menunjukkan data yang diterima dan dikirim melalui jalur internet (WAN) dan jaringan lokal (LAN). Saat trafik naik, saya bisa membandingkan kedua grafik, lalu memeriksa daftar pengguna aktif dan catatan sistem.</p>
   </template></article>
-<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg><small>RouterOS · DHCP</small><h3>Hotspot MikroTik</h3><p>Mengatur jaringan Wi-Fi, halaman login hotspot, dan batas bandwidth untuk tiap profil pengguna.</p>
-  <button type="button" class="project-open" aria-haspopup="dialog" aria-controls="projectDialog" aria-label="Detail proyek Hotspot MikroTik">Detail proyek <span aria-hidden="true">↗︎</span></button>
-  <template><figure><img src="projects/mikrotik-hotspot.webp" width="768" height="512" alt="Router MikroTik dan contoh halaman masuk hotspot di ponsel."><figcaption>Ilustrasi AI · Router MikroTik dan contoh halaman masuk hotspot di ponsel.</figcaption></figure>
-    <p>Saya mengatur hotspot agar pengguna perlu masuk dengan akun sebelum bisa memakai internet. Saya juga ingin mengatur kecepatan koneksi sesuai dengan kebutuhan tiap kelompok pengguna.</p>
-    <p>Saat perangkat terhubung ke Wi-Fi, router memberikan alamat IP secara otomatis melalui DHCP. Pengguna kemudian membuka halaman masuk yang saya sesuaikan dan mengisi nama pengguna serta kata sandi.</p>
-    <p>Saya membuat dua profil, yaitu admin dan pengguna biasa. Setiap profil memiliki batas kecepatan sendiri. Dengan cara ini, saya cukup mengubah pengaturan profil jika ingin menyesuaikan kecepatan untuk seluruh kelompok.</p>
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg><small>MikroTik · RouterOS · HTML dan CSS</small><h3>Hotspot MikroTik</h3><p>Saya merancang halaman masuk dan status koneksi Wi-Fi OBY Network, dengan batas kecepatan berbeda untuk admin dan tamu.</p>
+<button type="button" class="project-open" aria-haspopup="dialog" aria-controls="projectDialog" aria-label="Detail proyek Hotspot MikroTik">Detail proyek <span aria-hidden="true">↗︎</span></button>
+  <template><figure><img src="projects/hotspot-oby.webp" width="1200" height="880" alt="Formulir masuk di sebelah kiri dan halaman status koneksi di sebelah kanan."><figcaption>Sebelum dan sesudah masuk ke hotspot OBY Network. Data akun dan alamat perangkat disamarkan.</figcaption></figure>
+    <p>Saya ingin pengguna tahu cara masuk ke Wi-Fi dan bisa memeriksa koneksi mereka sendiri. Untuk itu, saya menyesuaikan dua halaman hotspot pada router MikroTik hAP lite dengan tema biru dan ilustrasi pegunungan.</p>
+    <p>Di halaman pertama, pengguna memasukkan nama pengguna dan kata sandi. Ikon mata membantu mereka memeriksa kata sandi sebelum menekan tombol Masuk. Di bawah tombol, saya menampilkan batas kecepatan untuk admin (100 Mbps) dan tamu (10 Mbps).</p>
+    <p>Setelah berhasil masuk, pengguna bisa melihat tanda Terhubung, durasi koneksi, serta jumlah data yang sudah diunduh dan diunggah. Saat selesai menggunakan Wi-Fi, mereka bisa mengakhiri sesi lewat tombol Logout.</p>
   </template></article>
-<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6.5h2M6 17.5h2"/></svg><small>Debian 13 · BIND9 · Apache</small><h3>Server Debian</h3><p>Menghubungkan nama domain lokal ke server DNS dan menjalankan dua situs dengan virtual host Apache.</p>
-  <button type="button" class="project-open" aria-haspopup="dialog" aria-controls="projectDialog" aria-label="Detail proyek Server Debian">Detail proyek <span aria-hidden="true">↗︎</span></button>
-  <template><figure><img src="projects/debian-server.webp" width="768" height="512" alt="Pemeriksaan layanan Apache dan uji halaman web di Debian 13."><figcaption>Ilustrasi AI · Pemeriksaan layanan Apache dan uji halaman web di Debian 13.</figcaption></figure>
-    <p>Saya membuat dua situs di satu server Debian untuk mempelajari cara kerja alamat web. Tujuannya agar saya bisa membuka situs dari komputer lain di jaringan lokal tanpa harus mengingat alamat IP server.</p>
-    <p>Di VirtualBox, saya menyiapkan dua mesin virtual. Satu mesin berfungsi sebagai server dan satu lagi sebagai komputer untuk menguji akses. Saya menggunakan BIND9 sebagai layanan DNS yang menerjemahkan nama situs menjadi alamat IP.</p>
-    <p>Di Apache, saya memisahkan pengaturan untuk situs portofolio dan situs sekolah dengan fitur virtual host. Saat saya membuka masing-masing alamat dari komputer uji, Apache menampilkan halaman yang sesuai.</p>
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6.5h2M6 17.5h2"/></svg><small>Debian 13 · VirtualBox · BIND9</small><h3>Server Debian</h3><p>Saya menyiapkan dua mesin virtual Debian untuk menguji layanan jaringan, akses jarak jauh, dan berbagi berkas.</p>
+<button type="button" class="project-open" aria-haspopup="dialog" aria-controls="projectDialog" aria-label="Detail proyek Server Debian">Detail proyek <span aria-hidden="true">↗︎</span></button>
+  <template><figure><img src="projects/lab-debian.webp" width="1920" height="800" alt="Terminal server Debian di kiri dan desktop komputer klien di kanan."><figcaption>Dua mesin virtual di VirtualBox. Terminal menampilkan hasil pengecekan layanan dan pencarian nama domain lokal.</figcaption></figure>
+    <p>Saya menjalankan dua mesin virtual Debian 13 di satu laptop. Mesin pertama menjadi server, sedangkan mesin kedua berperan sebagai komputer pengguna. Dengan susunan ini, saya bisa menguji jaringan tanpa menyiapkan dua komputer fisik.</p>
+    <p>Saya menggunakan BIND9 untuk menghubungkan nama domain lokal dengan alamat IP server. Saat saya menjalankan perintah nslookup untuk oby.ganteng, server DNS mengembalikan alamat IP yang sesuai.</p>
+    <p>Di terminal, saya juga memeriksa layanan SSH untuk mengakses server dari jarak jauh dan DHCP untuk membagikan alamat IP secara otomatis. Keduanya berstatus aktif saat pengujian. Samba juga siap menerima koneksi untuk berbagi berkas.</p>
   </template></article>
-<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg><small>Cisco Packet Tracer · OSPF</small><h3>Jaringan antarkantor</h3><p>Membagi jaringan menjadi lima VLAN, menghubungkan router dengan OSPF, dan membatasi akses server dengan ACL.</p>
-  <button type="button" class="project-open" aria-haspopup="dialog" aria-controls="projectDialog" aria-label="Detail proyek Jaringan antarkantor">Detail proyek <span aria-hidden="true">↗︎</span></button>
-  <template><figure><img src="projects/kantor-cisco.webp" width="768" height="512" alt="Simulasi hubungan dua kantor di Cisco Packet Tracer dengan topologi yang disederhanakan."><figcaption>Ilustrasi AI · Simulasi hubungan dua kantor di Cisco Packet Tracer dengan topologi yang disederhanakan.</figcaption></figure>
-    <p>Saya membuat simulasi jaringan kantor pusat dan cabang di Cisco Packet Tracer. Tantangannya adalah menghubungkan kedua kantor sambil memastikan setiap bagian hanya bisa membuka layanan yang sesuai dengan tugasnya.</p>
-    <p>Saya membagi jaringan menjadi lima kelompok menggunakan VLAN, yaitu karyawan, keuangan, sumber daya manusia, direksi, dan server. Saya juga mengatur OSPF agar router bisa saling bertukar informasi tentang jalur menuju jaringan lain.</p>
-    <p>Untuk membatasi akses, saya membuat daftar aturan yang disebut ACL. Contohnya, semua bagian bisa membuka situs internal, tetapi hanya bagian keuangan yang bisa mengakses server keuangan. Saya menguji aturan ini dari komputer di beberapa bagian.</p>
+<article class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8v5M5 16v-3h14v3M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6z"/></svg><small>Cisco Packet Tracer · VLAN · OSPF · ACL</small><h3>Jaringan antarkantor</h3><p>Saya menghubungkan satu kantor pusat dan dua cabang dalam simulasi, lalu mengatur akses ke server sesuai tugas tiap bagian.</p>
+<button type="button" class="project-open" aria-haspopup="dialog" aria-controls="projectDialog" aria-label="Detail proyek Jaringan antarkantor">Detail proyek <span aria-hidden="true">↗︎</span></button>
+  <template><figure><img src="projects/topologi-kantor.webp" width="1920" height="1080" alt="Topologi tiga router dengan kantor pusat di tengah dan dua cabang di kiri dan kanan."><figcaption>Simulasi Cisco Packet Tracer. Tiga uji koneksi di bagian bawah layar menunjukkan hasil Successful.</figcaption></figure>
+    <p>Saya membuat simulasi jaringan untuk kantor pusat dan dua kantor cabang. Setiap kantor memiliki router sendiri. Saya menggunakan OSPF agar ketiga router bisa bertukar informasi tentang jalur menuju jaringan di kantor lain.</p>
+    <p>Di setiap kantor, saya memisahkan komputer staf, keuangan, sumber daya manusia, dan direksi ke dalam empat jaringan virtual (VLAN). Di kantor pusat, saya menambahkan VLAN 50 untuk menempatkan server web, keuangan, dan sumber daya manusia.</p>
+    <p>Saya membuat aturan akses (ACL) agar semua bagian bisa membuka situs internal, sedangkan server keuangan dan sumber daya manusia hanya bisa diakses oleh bagian masing-masing. Untuk memeriksa koneksi, saya mengirim paket uji antarperangkat dan melihat hasilnya di Packet Tracer.</p>
   </template></article></div></section>
 <dialog id="projectDialog" aria-labelledby="projectTitle" data-lenis-prevent>
   <header><h2 id="projectTitle"></h2><button type="button" aria-label="Tutup detail proyek" autofocus>×</button></header>
@@ -1394,6 +1395,8 @@ document.querySelectorAll(".projects article").forEach(card => {
         const visual = document.createElement("div");
         visual.className = "project-visual";
         visual.append(figure.querySelector("img,svg"));
+        const capture = visual.querySelector('img[src^="projects/"]');
+        if (capture) visual.style.setProperty("--capture-width", capture.getAttribute("width") + "px");
         const zoom = document.createElement("button");
         zoom.type = "button";
         zoom.className = "project-zoom";
