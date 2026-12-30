@@ -893,6 +893,12 @@ h1 span{display:block;background:none;color:var(--accent)}
 .node:nth-child(5){left:87.5%;top:77%}
 .node:nth-child(6){left:19%;top:83.4%}
 @media(prefers-reduced-motion:no-preference){
+ /* Start the intro on first paint, independently of deferred scripts. */
+ .intro > *{animation:softReveal .48s ease-out backwards}
+ .intro h1{animation-delay:45ms}
+ .intro .actions{animation-delay:90ms}
+ .soft-reveal{animation:softReveal .38s ease-out}
+ @keyframes softReveal{from{opacity:.28}to{opacity:1}}
  .orbit{transform-origin:220px 220px;animation:orbit 54s linear infinite}
  .orbit.inner{animation:orbit 27s linear infinite reverse}
  .map.paused .orbit,.map.paused .pulse{animation-play-state:paused}
@@ -1564,9 +1570,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (reduceMotion) return;
   const map = document.querySelector(".map");
-  let motion;
   import("https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm").then(api => {
-    motion = api;
     if (matchMedia("(pointer:fine)").matches) {
       api.hover(".skill-card, .projects article, .node", el => {
         const icon = el.querySelector("svg");
@@ -1585,28 +1589,22 @@ document.addEventListener("DOMContentLoaded", () => {
       map.classList.toggle("paused", !entry.isIntersecting);
     }).observe(map);
 
+    // Start just before the lower edge. Never dim content already in view
+    // after a fast scroll, direct link, or delayed script load.
     const observer = new IntersectionObserver(entries => {
-      let index = 0;
-      for (const entry of entries) if (entry.isIntersecting) {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
         const el = entry.target;
         observer.unobserve(el);
-        const delay = Math.min(index++, 3) * .06;
-        const start = el.matches(".section-title") ? "-18px 0px" : "0px 22px";
-        if (motion) {
-          // Individual translate leaves the hover transform independent.
-          motion.animate(el, {opacity:[.15,1], translate:[start,"0px 0px"]},
-            {duration:.52, delay, ease:[.2,.7,.25,1]});
-        } else {
-          el.animate([{opacity:.15,translate:start},{opacity:1,translate:"0 0"}],
-            {duration:520,delay:delay*1000,fill:"backwards",easing:"ease-out"});
-        }
+        if (entry.boundingClientRect.top < window.innerHeight - 8) continue;
+        el.classList.add("soft-reveal");
       }
-    }, {rootMargin:"0px 0px -4%"});
+    }, {rootMargin:"0px 0px 32px"});
     document.querySelectorAll(".section-title,.about,.card,.filters button,.certificate-card,.contact .subtitle,.contact .actions").forEach(el => observer.observe(el));
   }
 
   if (!window.gsap) return;
-  gsap.from(".intro > *, .map > svg, #heroLogo img", {
+  gsap.from(".map > svg, #heroLogo img", {
     y: 16, opacity: 0, duration: .6, stagger: .075, ease: "power2.out", clearProps: "transform,opacity"
   });
   gsap.from(".node", {
