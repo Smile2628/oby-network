@@ -873,7 +873,7 @@ nav{padding:13px 7%;backdrop-filter:none;background:#080e21fa}
 .switch,.filters button,.node{background:var(--panel);border:1px solid var(--edge);border-radius:40px;color:inherit;display:grid;place-items:center}
 .switch{width:40px;height:40px}
 nav a:hover,body.light nav a:hover,.section-title span,.tag,.skill-hint,.projects a,.card small{color:var(--accent)}
-.hero{min-height:100svh;display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;text-align:left;padding:110px 8% 55px;background:radial-gradient(ellipse at 76% 50%,#255dcc27,transparent 48%),linear-gradient(#799df309 1px,transparent 1px),linear-gradient(90deg,#799df309 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;text-align:left;padding:110px 8% 55px;background:radial-gradient(ellipse at 76% 50%,#255dcc27,transparent 48%)}
 .tag{font:600 13px monospace;letter-spacing:.23em;display:flex;align-items:center;gap:13px}
 .tag:before{content:"";width:36px;height:2px;background:currentColor}
 h1{font-size:clamp(56px,7.6vw,124px);letter-spacing:-.065em;line-height:.99;margin-bottom:24px}
@@ -1004,6 +1004,56 @@ body.light .skill-modal-panel :is(h2,p,.skill-modal-label){color:#263652}
 }
 
 @media screen{.cv-linkedin{display:none}}
+body{overflow-x:clip}
+.hero{position:relative;isolation:isolate;overflow:clip}
+.depth-grid{position:absolute;inset:-15% 0 0;z-index:-1;pointer-events:none;background:linear-gradient(#799df309 1px,transparent 1px),linear-gradient(90deg,#799df309 1px,transparent 1px);background-size:48px 48px}
+.totals{display:flex;justify-content:center;gap:clamp(18px,6vw,76px);margin:30px auto 0;color:var(--muted);text-align:center;font-size:14px}
+.totals b{display:block;font:600 clamp(27px,4vw,40px)/1.25 monospace;color:var(--accent);margin-bottom:4px}
+.tools-band{display:flex;align-items:center;margin-top:36px;gap:14px;border-block:1px solid var(--edge);padding:12px 0}
+.tools-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent)}
+.tools-track{display:flex;width:max-content;color:var(--muted);font:600 14px monospace}
+.tools-track span{display:flex;align-items:center;white-space:nowrap}
+.tools-track span::after{content:"";width:5px;height:5px;background:var(--accent);border-radius:50%;margin:0 26px}
+.tools-band button{flex:none;width:40px;height:40px;border-radius:50%;background:var(--panel);color:var(--accent);border:1px solid var(--edge);font-size:16px}
+.lightbox-close{z-index:1}
+.certificate-card img.pending,.project-visual img.pending{background:#8490a426;color:transparent}
+@media screen and (prefers-reduced-motion:no-preference){
+ .tools-track{animation:toolsLoop 32s linear infinite}
+ .tools-band.paused .tools-track,.tools-window:hover .tools-track{animation-play-state:paused}
+ @keyframes toolsLoop{to{transform:translateX(-50%)}}
+ .certificate-card img.pending,.project-visual img.pending{background:linear-gradient(105deg,#8490a426 38%,#bac6de60 50%,#8490a426 62%) 100% 0/250% 100%;animation:waiting 1.45s linear infinite}
+ @keyframes waiting{to{background-position:-70% 0}}
+ .actions .btn{transition:translate .2s ease-out,box-shadow .2s}
+ .skill-card{transform:perspective(850px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+ .skill-card:hover{transform:perspective(850px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+ .totals b{overflow:hidden;height:1.25em}
+ .totals b span{display:block}
+}
+@media screen and (min-height:650px) and (prefers-reduced-motion:no-preference){
+ .projects article{position:sticky;top:94px;box-shadow:0 -8px 24px #050a191c}
+ .projects article:nth-child(n+3){top:128px}
+ .projects article:has(:focus-visible){z-index:2}
+}
+@media screen and (max-width:850px) and (min-height:650px) and (prefers-reduced-motion:no-preference){
+ .projects article:nth-child(n){top:calc(96px + var(--level,0)*15px)}
+ .projects article:nth-child(2){--level:1}
+ .projects article:nth-child(3){--level:2}
+ .projects article:nth-child(4){--level:3}
+ .projects article:nth-child(5){--level:4}
+}
+@media(prefers-reduced-motion:reduce){
+ .tools-band button,.tools-track [aria-hidden]{display:none}
+ .tools-track{flex-wrap:wrap;justify-content:center;gap:12px;width:auto}
+ .tools-track span:after{display:none}
+ .tools-window{mask-image:none}
+}
+@media print{.tools-band,.totals,.depth-grid{display:none!important}}
+@media screen and (min-width:851px) and (min-height:650px) and (prefers-reduced-motion:no-preference){
+ .projects article:nth-child(n+3){box-shadow:0 0 0 12px #080e21,0 -15px 26px #050a193d}
+ body.light .projects article:nth-child(n+3){box-shadow:0 0 0 12px #edf1ff,0 -15px 26px #050a191a}
+}
+
+html:has(.lightbox.active){overflow:hidden}
 </style><link rel="icon" href="oby-logo.svg">
 
 <!-- Animation libraries: GSAP + ScrollTrigger + Lenis -->
@@ -1047,8 +1097,9 @@ body.light .skill-modal-panel :is(h2,p,.skill-modal-label){color:#263652}
 
 <div class="hero" id="home">
 
+    <div class="depth-grid" aria-hidden="true"></div>
     <div class="intro">
-    <div class="tag">OBY NETWORK</div>
+    <div class="tag" role="img" aria-label="OBY NETWORK">OBY NETWORK</div>
     <h1><span>Ahmad</span> <span>Qurthuby</span></h1>
     <div class="actions"><a href="#projects" class="btn">Lihat proyek ↓</a></div>
   </div>
@@ -1071,10 +1122,19 @@ body.light .skill-modal-panel :is(h2,p,.skill-modal-label){color:#263652}
 
     <p class="about">
 
-        Halo, saya Ahmad Qurthuby, siswa SMK jurusan Teknik Jaringan Komputer dan Telekomunikasi (TJKT). Saya suka belajar lewat praktik langsung. Saat mengatur hotspot MikroTik, saya penasaran berapa banyak perangkat yang terhubung dan seberapa besar penggunaan internetnya. Dari situ, saya membuat dashboard OBY Network untuk memantau keduanya lewat browser.
+        Halo! Saya Ahmad Qurthuby, seorang pelajar jurusan
+
+        Teknik Jaringan Komputer dan Telekomunikasi (TJKT).
+
+        Saya tertarik dengan dunia teknologi, jaringan komputer,
+
+        server, dan pengembangan website.
+
+        Website ini merupakan salah satu proyek belajar saya.
 
     </p>
 
+<div class="totals"><div><b>3</b>Keahlian</div><div><b>5</b>Proyek</div><div><b>10</b>Sertifikat</div></div>
 </section>
 
 
@@ -1107,6 +1167,7 @@ body.light .skill-modal-panel :is(h2,p,.skill-modal-label){color:#263652}
 
     </div>
 
+<div class="tools-band"><div class="tools-window"><div class="tools-track"><span>MikroTik</span><span>Cisco Packet Tracer</span><span>Debian</span><span>VirtualBox</span><span>Apache</span><span>BIND9</span><span>Python</span><span>Flask</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>RouterOS</span></div></div><button type="button" aria-label="Jeda teks">Ⅱ</button></div>
 </section>
 
 <div class="skill-modal" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle" onclick="tutupSkill(event)">
@@ -1344,11 +1405,11 @@ body.light .skill-modal-panel :is(h2,p,.skill-modal-label){color:#263652}
 
 
 
-<div class="lightbox" id="lightbox" onclick="tutupSertifikat(event)">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau sertifikat" data-lenis-prevent onclick="tutupSertifikat(event)">
 
-    <button class="lightbox-close" onclick="tutupSertifikat(event)">×</button>
+    <button class="lightbox-close" aria-label="Tutup sertifikat" onclick="tutupSertifikat(event)">×</button>
 
-    <img id="gambarBesar" src="" alt="Sertifikat ukuran besar">
+    <img id="gambarBesar" alt="Sertifikat ukuran besar">
 
 </div>
 
@@ -1388,6 +1449,100 @@ body.light .skill-modal-panel :is(h2,p,.skill-modal-label){color:#263652}
 
 <script>
 
+const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+const totals = document.querySelector(".totals");
+const stats = [".skill-card", ".projects article", ".certificate-card"].map(selector => document.querySelectorAll(selector).length);
+const counters = [...totals.querySelectorAll("b")];
+counters.forEach((el,i) => el.textContent = stats[i]);
+function rollCounts() {
+  if (motionPreference.matches || !Element.prototype.animate) return;
+  counters.forEach((el,i) => {
+    const strip = document.createElement("span");
+    strip.setAttribute("aria-hidden","true");
+    el.setAttribute("aria-label",stats[i]);
+    for (let n=0;n<=stats[i];n++) {
+      const digit = document.createElement("span");
+      digit.textContent=n;
+      strip.append(digit);
+    }
+    el.replaceChildren(strip);
+    const anim=strip.animate([{transform:"translateY(0)"},{transform:"translateY(-"+(100*stats[i]/(stats[i]+1))+"%)"}],
+      {duration:620+i*85,easing:"cubic-bezier(.22,.65,.25,1)",fill:"both"});
+    anim.onfinish=()=>{el.textContent=stats[i]; el.removeAttribute("aria-label");};
+  });
+}
+if ("IntersectionObserver" in window) {
+  const counterObserver = new IntersectionObserver(([entry])=>{
+    if (entry.isIntersecting) {counterObserver.disconnect();rollCounts();}
+  }, {threshold:.5});
+  counterObserver.observe(totals);
+}
+
+const band=document.querySelector(".tools-band");
+const track=band.querySelector(".tools-track");
+for (const item of [...track.children]) {
+  const copy=item.cloneNode(true);
+  copy.setAttribute("aria-hidden","true");
+  track.append(copy);
+}
+band.querySelector("button").onclick=function(){
+  const paused=band.classList.toggle("paused");
+  this.textContent=paused?"▶":"Ⅱ";
+  this.setAttribute("aria-label",paused?"Jalankan teks":"Jeda teks");
+};
+
+function showLoading(img) {
+  if (!img || img.complete) return;
+  img.classList.add("pending");
+  const clear=()=>img.classList.remove("pending");
+  img.addEventListener("load",clear,{once:true});
+  img.addEventListener("error",clear,{once:true});
+}
+document.querySelectorAll(".certificate-card img").forEach(showLoading);
+
+if (!motionPreference.matches) {
+  const tag=document.querySelector(".intro .tag");
+  const original=tag.textContent;
+  const pool="ABCDEFGHJKLMNPQRSTUVWXYZ0123456789";
+  let tick=0;
+  const scramble=setInterval(()=>{
+    tick++;
+    if(tick>=original.length || motionPreference.matches){
+      clearInterval(scramble);tag.textContent=original;return;
+    }
+    tag.textContent=[...original].map((ch,i)=>i<tick || ch===" "?ch:pool[Math.floor(Math.random()*pool.length)]).join("");
+  },55);
+
+  document.querySelectorAll(".actions .btn,.skill-card").forEach(el=>{
+    const button=el.matches(".btn");
+    let frame=0,x,y;
+    function move(e){
+      if (!e.isPrimary || motionPreference.matches) return;
+      x=e.clientX;y=e.clientY;
+      if (frame) return;
+      frame=requestAnimationFrame(()=>{
+        frame=0;
+        const r=el.getBoundingClientRect();
+        const dx=Math.max(-1,Math.min(1,(x-r.left)*2/r.width-1));
+        const dy=Math.max(-1,Math.min(1,(y-r.top)*2/r.height-1));
+        if (button) el.style.translate=dx*9+"px "+dy*5+"px";
+        else {
+          el.style.setProperty("--rx",-dy*4+"deg");
+          el.style.setProperty("--ry",dx*5+"deg");
+        }
+      });
+    }
+    function reset(){
+      cancelAnimationFrame(frame);frame=0;
+      el.style.removeProperty("translate");
+      el.style.removeProperty("--rx");
+      el.style.removeProperty("--ry");
+    }
+    for (const type of ["pointerdown","pointermove"]) el.addEventListener(type,move,{passive:true});
+    for (const type of ["pointerleave","pointercancel","pointerup","blur"]) el.addEventListener(type,reset);
+  });
+}
+
 const projectDialog = document.getElementById("projectDialog");
 const projectBody = projectDialog.querySelector(".project-body");
 let projectOpener;
@@ -1419,6 +1574,7 @@ document.querySelectorAll(".projects article").forEach(card => {
         if (link) projectBody.append(link.cloneNode(true));
         window.portfolioLenis?.stop();
         projectDialog.showModal();
+        showLoading(visual.querySelector("img"));
         projectDialog.scrollTop = 0;
     });
 });
@@ -1497,37 +1653,41 @@ function gantiTema() {
 
 
 
+const box=document.getElementById("lightbox");
+const photo=document.getElementById("gambarBesar");
+let sourceCard;
 function bukaSertifikat(kartu) {
-
-    const gambar = kartu.querySelector("img");
-
-    document.getElementById("gambarBesar").src = gambar.src;
-
-    document.getElementById("lightbox").classList.add("active");
-
+  const thumb=kartu.querySelector("img");
+  const from=thumb.getBoundingClientRect();
+  sourceCard=kartu;
+  photo.alt=kartu.querySelector("h3").textContent;
+  photo.onload=()=>{
+    if (!box.classList.contains("active") || motionPreference.matches || !photo.animate) return;
+    expandPhoto(from);
+  };
+  photo.src=thumb.src;
+  box.classList.add("active");
+  window.portfolioLenis?.stop();
+  box.querySelector("button").focus({preventScroll:true});
 }
-
-
-
+function expandPhoto(from) {
+  const to=photo.getBoundingClientRect();
+  if (!to.width || !to.height) return;
+  const scale=Math.min((from.width-20)/to.width,(from.height-20)/to.height);
+  const x=from.left+from.width/2-to.left-to.width/2;
+  const y=from.top+from.height/2-to.top-to.height/2;
+  photo.animate([{transform:"translate("+x+"px,"+y+"px) scale("+scale+")"},{transform:"none"}],
+    {duration:400,easing:"cubic-bezier(.2,.78,.22,1)"});
+}
 function tutupSertifikat(event) {
-
-    if (
-
-        event.target.id === "lightbox" ||
-
-        event.target.classList.contains("lightbox-close")
-
-    ) {
-
-        document.getElementById("lightbox").classList.remove("active");
-
-        document.getElementById("gambarBesar").src = "";
-
-    }
-
+  if (!box.classList.contains("active") || (event && event.target!==box && !event.target.closest(".lightbox-close"))) return;
+  box.classList.remove("active");
+  photo.onload=null;
+  photo.getAnimations?.().forEach(a=>a.cancel());
+  photo.removeAttribute("src");
+  window.portfolioLenis?.start();
+  sourceCard?.focus({preventScroll:true});
 }
-
-
 
 document.addEventListener("keydown", function(event) {
 
@@ -1535,7 +1695,7 @@ document.addEventListener("keydown", function(event) {
 
         tutupSkill();
 
-        document.getElementById("lightbox").classList.remove("active");
+        tutupSertifikat();
 
     }
 
@@ -1620,6 +1780,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     // The scroll offset is separate from pointer-driven x/y movement.
+    gsap.to(".depth-grid", {yPercent:11, ease:"none", scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
     gsap.to(map, {
       yPercent: matchMedia("(pointer:fine)").matches ? 5 : 3, ease:"none",
       scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.35}
@@ -1643,20 +1804,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Magnetic movement for primary buttons; disabled on touch screens.
   if (window.matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".actions .btn").forEach((button) => {
-      button.addEventListener("pointermove", (event) => {
-        const rect = button.getBoundingClientRect();
-        const dx = event.clientX - rect.left - rect.width / 2;
-        const dy = event.clientY - rect.top - rect.height / 2;
-        gsap.to(button, { x: dx * 0.12, y: dy * 0.16, duration: 0.35, overwrite: "auto", ease: "power2.out" });
-      });
-      button.addEventListener("pointerleave", () => {
-        gsap.to(button, { x: 0, y: 0, duration: 0.6, ease: "elastic.out(1, 0.45)" });
-      });
-    });
-
     // Lightweight custom cursor; native cursor remains on touch devices.
     document.body.classList.add("custom-cursor");
     const dot = document.createElement("div");
