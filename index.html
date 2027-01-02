@@ -1054,6 +1054,66 @@ body{overflow-x:clip}
 }
 
 html:has(.lightbox.active){overflow:hidden}
+/* OBY lighting: static layers leave the existing motion and layout intact. */
+@media screen {
+  .hero {
+    --beam-x: 94%;
+    --beam-y: -18%;
+    --haze: 148 191 255;
+    --gold: 255 194 78;
+    --beam-strength: .8;
+  }
+  body:not(.light) .hero {
+    background: radial-gradient(ellipse at 73% 49%, #16294d 0, transparent 43%),
+                radial-gradient(ellipse at 23% 48%, #101c35, transparent 46%),
+                linear-gradient(180deg,#050917 0%,#050916 76%,#080e21);
+  }
+  .hero::before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    opacity:var(--beam-strength);
+    background: conic-gradient(at var(--beam-x) var(--beam-y),
+      transparent 185deg, rgb(var(--haze) / .07) 194deg,transparent 199deg,
+      rgb(var(--haze) / .17) 203deg, rgb(var(--haze) / .06) 208deg,
+      transparent 211deg, rgb(var(--haze) / .115) 215deg,transparent 224deg,
+      rgb(var(--haze) / .04) 231deg,transparent 240deg);
+    mask-image:radial-gradient(ellipse 60% 105% at var(--beam-x) var(--beam-y),black 20%,transparent 100%);
+  }
+  body:not(.light) .intro h1 {text-shadow:0 4px 26px #0006}
+  body:not(.light) .intro h1 span:last-child {text-shadow:0 0 38px #ffa92325}
+  .map {
+    background:radial-gradient(circle, rgb(var(--gold) / .17) 14%,transparent 39%);
+  }
+  .map .profile {
+    box-shadow:0 0 0 1px #ffd775,0 -2px 7px #ffe6a7bd,
+               0 0 22px #ffb11f66,0 0 54px #ffae1329;
+  }
+  .map .node {
+    border-color:#dbab565c;
+    box-shadow:inset 0 1px 8px #ffb93917,0 0 14px #ffa60018;
+  }
+  .map .node::after {
+    content:"";position:absolute;top:10%;right:10%;pointer-events:none;
+    width:12%;aspect-ratio:1;border-radius:50%;
+    background:#fff2bd;box-shadow:0 0 3px 1px #ffc451,0 0 10px 3px #ffae2399;
+  }
+  #skills .card,#projects .card {
+    background-image:radial-gradient(ellipse at 12% 0%,#ffc45c13,transparent 59%),
+                     radial-gradient(ellipse at 96% 0%,#7eaaff15,transparent 65%);
+  }
+  body.light .hero{--haze:255 255 255;--beam-strength:1}
+  body.light .map .profile{box-shadow:0 0 0 1px #ffbe38,0 0 26px #f2a82066,0 8px 30px #26376326}
+  body.light .map .node::after{background:#ffad0a;box-shadow:0 0 5px 2px #ffbd497d}
+  body.light #skills .card,body.light #projects .card {
+    background-image:radial-gradient(ellipse at 8% 0%,#ffcb5a22,transparent 55%),
+                     radial-gradient(ellipse at 100% 0%,#5385ff12,transparent 65%);
+  }
+}
+@media screen and (max-width:850px) {
+  .hero{--beam-x:86%;--beam-y:0%;--beam-strength:.75}
+  .hero::before{bottom:30%;mask-image:linear-gradient(black 18%,transparent 98%)}
+  body:not(.light) .hero{background:radial-gradient(ellipse at 50% 37%,#142949,transparent 48%),linear-gradient(#050916,#080e21)}
+  .map .profile{box-shadow:0 0 0 1px #ffd775,0 -1px 5px #ffe6a7aa,0 0 16px #ffb11f61}
+}
 </style><link rel="icon" href="oby-logo.svg">
 
 <!-- Animation libraries: GSAP + ScrollTrigger + Lenis -->
