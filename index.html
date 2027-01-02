@@ -1014,12 +1014,11 @@ body{overflow-x:clip}
 .tools-track{display:flex;width:max-content;color:var(--muted);font:600 14px monospace}
 .tools-track span{display:flex;align-items:center;white-space:nowrap}
 .tools-track span::after{content:"";width:5px;height:5px;background:var(--accent);border-radius:50%;margin:0 26px}
-.tools-band button{flex:none;width:40px;height:40px;border-radius:50%;background:var(--panel);color:var(--accent);border:1px solid var(--edge);font-size:16px}
 .lightbox-close{z-index:1}
 .certificate-card img.pending,.project-visual img.pending{background:#8490a426;color:transparent}
 @media screen and (prefers-reduced-motion:no-preference){
  .tools-track{animation:toolsLoop 32s linear infinite}
- .tools-band.paused .tools-track,.tools-window:hover .tools-track{animation-play-state:paused}
+ .tools-window:hover .tools-track{animation-play-state:paused}
  @keyframes toolsLoop{to{transform:translateX(-50%)}}
  .certificate-card img.pending,.project-visual img.pending{background:linear-gradient(105deg,#8490a426 38%,#bac6de60 50%,#8490a426 62%) 100% 0/250% 100%;animation:waiting 1.45s linear infinite}
  @keyframes waiting{to{background-position:-70% 0}}
@@ -1042,7 +1041,7 @@ body{overflow-x:clip}
  .projects article:nth-child(5){--level:4}
 }
 @media(prefers-reduced-motion:reduce){
- .tools-band button,.tools-track [aria-hidden]{display:none}
+ .tools-track [aria-hidden]{display:none}
  .tools-track{flex-wrap:wrap;justify-content:center;gap:12px;width:auto}
  .tools-track span:after{display:none}
  .tools-window{mask-image:none}
@@ -1130,9 +1129,6 @@ html:has(.lightbox.active){overflow:hidden}
 .cert-controls button:hover{border-color:var(--accent)}
 .cert-controls button:disabled{opacity:.4;cursor:default}
 .cert-controls svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cert-controls [data-pause] svg{width:16px}
-.cert-controls [data-pause] path:last-child,.cert-controls [data-pause].stopped path:first-child{display:none}
-.cert-controls [data-pause].stopped path:last-child{display:block}
 .cert-controls output{font:600 14px monospace;letter-spacing:1px;color:var(--muted);min-width:74px;text-align:center}
 @media(max-width:960px){.cert-window .certificate-grid{--slots:2;--gap:14px}}
 @media(max-width:600px){
@@ -1255,7 +1251,7 @@ html:has(.lightbox.active){overflow:hidden}
 
     </div>
 
-<div class="tools-band"><div class="tools-window"><div class="tools-track"><span>MikroTik</span><span>Cisco Packet Tracer</span><span>Debian</span><span>VirtualBox</span><span>Apache</span><span>BIND9</span><span>Python</span><span>Flask</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>RouterOS</span></div></div><button type="button" aria-label="Jeda teks">Ⅱ</button></div>
+<div class="tools-band"><div class="tools-window"><div class="tools-track"><span>MikroTik</span><span>Cisco Packet Tracer</span><span>Debian</span><span>VirtualBox</span><span>Apache</span><span>BIND9</span><span>Python</span><span>Flask</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>RouterOS</span></div></div></div>
 </section>
 
 <div class="skill-modal" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle" onclick="tutupSkill(event)">
@@ -1494,7 +1490,6 @@ html:has(.lightbox.active){overflow:hidden}
   <button type="button" data-prev aria-label="Sertifikat sebelumnya"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
   <output aria-live="off" aria-label="Posisi sertifikat"></output>
   <button type="button" data-next aria-label="Sertifikat berikutnya"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
-  <button type="button" data-pause aria-label="Jeda pergantian sertifikat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/><path d="M6 4l13 8-13 8z"/></svg></button>
 </div>
 </section>
 
@@ -1580,11 +1575,6 @@ for (const item of [...track.children]) {
   copy.setAttribute("aria-hidden","true");
   track.append(copy);
 }
-band.querySelector("button").onclick=function(){
-  const paused=band.classList.toggle("paused");
-  this.textContent=paused?"▶":"Ⅱ";
-  this.setAttribute("aria-label",paused?"Jalankan teks":"Jeda teks");
-};
 
 function showLoading(img) {
   if (!img || img.complete) return;
@@ -1748,13 +1738,12 @@ let sourceCard;
 const certWindow=document.querySelector(".cert-window");
 const certTrack=certWindow.querySelector(".certificate-grid");
 const certControls=document.querySelector(".cert-controls");
-const pauseCert=certControls.querySelector("[data-pause]");
 let slides=[...certificates], first=0, slots=1, pendingIndex=0, timer, transition;
-let inView=false, paused=false, hovering=false, touch=null;
+let inView=false, hovering=false, touch=null;
 
 function scheduleCards(){
     clearTimeout(timer);
-    if(!inView || paused || hovering || touch || document.hidden || motionPreference.matches ||
+    if(!inView || hovering || touch || document.hidden || motionPreference.matches ||
        slides.length<=slots || box.classList.contains("active") ||
        certWindow.contains(document.activeElement) && document.activeElement.matches(":focus-visible")) return;
     timer=setTimeout(()=>advanceCard(1),4000);
@@ -1770,10 +1759,6 @@ function updateCards(){
     const fixed=slides.length<=slots;
     certTrack.style.justifyContent=fixed?"center":"flex-start";
     certControls.querySelectorAll("button").forEach(btn=>btn.disabled=fixed);
-    const stopped=paused || motionPreference.matches || fixed;
-    pauseCert.disabled=fixed || motionPreference.matches;
-    pauseCert.classList.toggle("stopped",stopped);
-    pauseCert.setAttribute("aria-label",stopped?"Putar otomatis":"Jeda pergantian sertifikat");
     certControls.querySelector("output").textContent=
         String(first+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");
     scheduleCards();
@@ -1814,7 +1799,6 @@ filters.forEach((button,index)=>button.onclick=()=>{
 });
 certControls.querySelector("[data-prev]").onclick=()=>advanceCard(-1);
 certControls.querySelector("[data-next]").onclick=()=>advanceCard(1);
-pauseCert.onclick=()=>{paused=!paused;updateCards()};
 certWindow.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hovering=true;scheduleCards()}});
 certWindow.addEventListener("pointerleave",()=>{hovering=false;scheduleCards()});
 certWindow.addEventListener("focusin",scheduleCards);
