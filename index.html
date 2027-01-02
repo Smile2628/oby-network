@@ -1746,7 +1746,7 @@ function scheduleCards(){
     if(!inView || hovering || touch || document.hidden || motionPreference.matches ||
        slides.length<=slots || box.classList.contains("active") ||
        certWindow.contains(document.activeElement) && document.activeElement.matches(":focus-visible")) return;
-    timer=setTimeout(()=>advanceCard(1),4000);
+    timer=setTimeout(()=>advanceCard(1),3000);
 }
 function updateCards(){
     slots=parseInt(getComputedStyle(certTrack).getPropertyValue("--slots"),10);
