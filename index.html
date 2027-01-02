@@ -1114,6 +1114,34 @@ html:has(.lightbox.active){overflow:hidden}
   body:not(.light) .hero{background:radial-gradient(ellipse at 50% 37%,#142949,transparent 48%),linear-gradient(#050916,#080e21)}
   .map .profile{box-shadow:0 0 0 1px #ffd775,0 -1px 5px #ffe6a7aa,0 0 16px #ffb11f61}
 }
+/* Certificate carousel */
+.cert-window{overflow:clip;touch-action:pan-y pinch-zoom;padding:12px 0}
+.cert-window .certificate-grid{--slots:3;--gap:20px;display:flex;gap:var(--gap)}
+.cert-window .certificate-card{
+  flex:0 0 calc((100% + var(--gap))/var(--slots) - var(--gap));
+  min-width:0;overflow-wrap:anywhere
+}
+.cert-window .certificate-card img{height:clamp(180px,18vw,288px);user-select:none;-webkit-user-drag:none}
+.cert-window .certificate-grid:has(.certificate-card:only-child){justify-content:center}
+.cert-window .certificate-card:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.cert-window .certificate-card:hover{transform:translateY(-4px)}
+.cert-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.cert-controls button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%;background:var(--panel);color:var(--accent)}
+.cert-controls button:hover{border-color:var(--accent)}
+.cert-controls button:disabled{opacity:.4;cursor:default}
+.cert-controls svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cert-controls [data-pause] svg{width:16px}
+.cert-controls [data-pause] path:last-child,.cert-controls [data-pause].stopped path:first-child{display:none}
+.cert-controls [data-pause].stopped path:last-child{display:block}
+.cert-controls output{font:600 14px monospace;letter-spacing:1px;color:var(--muted);min-width:74px;text-align:center}
+@media(max-width:960px){.cert-window .certificate-grid{--slots:2;--gap:14px}}
+@media(max-width:600px){
+ .cert-window .certificate-grid{--slots:1}
+ .cert-window .certificate-card img{height:clamp(185px,57vw,280px)}
+ .cert-window .certificate-info h3{font-size:16px}
+ .cert-window .certificate-info{padding:16px}
+ .cert-controls{gap:9px}
+}
 </style><link rel="icon" href="oby-logo.svg">
 
 <!-- Animation libraries: GSAP + ScrollTrigger + Lenis -->
@@ -1127,7 +1155,7 @@ html:has(.lightbox.active){overflow:hidden}
 
 
 <body>
-<script>try { document.body.classList.toggle('light',localStorage.getItem('oby-theme')==='light') } catch {}</script>
+
 
 
 
@@ -1300,7 +1328,7 @@ html:has(.lightbox.active){overflow:hidden}
 
 
     <div class="filters" role="group" aria-label="Filter sertifikat"><button aria-pressed="true">Semua</button><button aria-pressed="false">Teknologi</button><button aria-pressed="false">Prestasi</button><button aria-pressed="false">Olahraga</button></div>
-<div class="certificate-grid">
+<div class="cert-window" role="region" aria-label="Galeri sertifikat" aria-roledescription="karusel"><div class="certificate-grid">
 
 
 
@@ -1461,6 +1489,13 @@ html:has(.lightbox.active){overflow:hidden}
 
     </div>
 
+</div>
+<div class="cert-controls">
+  <button type="button" data-prev aria-label="Sertifikat sebelumnya"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+  <output aria-live="off" aria-label="Posisi sertifikat"></output>
+  <button type="button" data-next aria-label="Sertifikat berikutnya"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  <button type="button" data-pause aria-label="Jeda pergantian sertifikat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/><path d="M6 4l13 8-13 8z"/></svg></button>
+</div>
 </section>
 
 
@@ -1653,11 +1688,6 @@ projectDialog.addEventListener("close", () => {
 
 const filters = document.querySelectorAll(".filters button");
 const certificates = document.querySelectorAll(".certificate-card");
-filters.forEach((button, index) => button.onclick = () => {
-    filters.forEach(item => item.setAttribute("aria-pressed", item === button));
-    certificates.forEach(card => card.hidden = index !== 0 && Number(card.dataset.cat) !== index);
-    window.portfolioLenis?.resize();
-});
 certificates.forEach(card => {
     card.onkeydown = event => {
         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); card.click(); }
@@ -1706,8 +1736,7 @@ function tutupSkill(event) {
 
 function gantiTema() {
 
-    const light = document.body.classList.toggle("light");
-    try { localStorage.setItem("oby-theme", light ? "light" : "dark"); } catch {}
+    document.body.classList.toggle("light");
 
 }
 
@@ -1716,6 +1745,102 @@ function gantiTema() {
 const box=document.getElementById("lightbox");
 const photo=document.getElementById("gambarBesar");
 let sourceCard;
+const certWindow=document.querySelector(".cert-window");
+const certTrack=certWindow.querySelector(".certificate-grid");
+const certControls=document.querySelector(".cert-controls");
+const pauseCert=certControls.querySelector("[data-pause]");
+let slides=[...certificates], first=0, slots=1, pendingIndex=0, timer, transition;
+let inView=false, paused=false, hovering=false, touch=null;
+
+function scheduleCards(){
+    clearTimeout(timer);
+    if(!inView || paused || hovering || touch || document.hidden || motionPreference.matches ||
+       slides.length<=slots || box.classList.contains("active") ||
+       certWindow.contains(document.activeElement) && document.activeElement.matches(":focus-visible")) return;
+    timer=setTimeout(()=>advanceCard(1),4000);
+}
+function updateCards(){
+    slots=parseInt(getComputedStyle(certTrack).getPropertyValue("--slots"),10);
+    slides.forEach((card,i)=>{
+        const order=(i-first+slides.length)%slides.length;
+        card.style.order=order;
+        card.inert=order>=slots;
+        card.tabIndex=order<slots?0:-1;
+    });
+    const fixed=slides.length<=slots;
+    certTrack.style.justifyContent=fixed?"center":"flex-start";
+    certControls.querySelectorAll("button").forEach(btn=>btn.disabled=fixed);
+    const stopped=paused || motionPreference.matches || fixed;
+    pauseCert.disabled=fixed || motionPreference.matches;
+    pauseCert.classList.toggle("stopped",stopped);
+    pauseCert.setAttribute("aria-label",stopped?"Putar otomatis":"Jeda pergantian sertifikat");
+    certControls.querySelector("output").textContent=
+        String(first+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");
+    scheduleCards();
+}
+function advanceCard(direction){
+    if(slides.length<=slots || box.classList.contains("active"))return;
+    clearTimeout(timer);
+    if(transition){transition.cancel();transition=null;first=pendingIndex;updateCards()}
+    const step=slides[first].getBoundingClientRect().width+parseFloat(getComputedStyle(certTrack).columnGap);
+    const next=(first+direction+slides.length)%slides.length;
+    pendingIndex=next;
+    if(motionPreference.matches || !certTrack.animate){first=next;updateCards();return}
+    if(direction<0){first=next;updateCards()}
+    const frames=[{transform:"translateX(0)"},{transform:"translateX(-"+step+"px)"}];
+    const current=certTrack.animate(direction>0?frames:frames.reverse(),
+        {duration:460,easing:"cubic-bezier(.22,.72,.24,1)",fill:"both"});
+    transition=current;
+    current.onfinish=()=>{
+        if(transition!==current)return;
+        current.cancel();
+        transition=null;
+        first=next;
+        updateCards();
+    };
+}
+function refreshCards(){
+    transition?.cancel();
+    transition=null;
+    updateCards();
+}
+filters.forEach((button,index)=>button.onclick=()=>{
+    filters.forEach(item=>item.setAttribute("aria-pressed",item===button));
+    certificates.forEach(card=>card.hidden=index!==0 && Number(card.dataset.cat)!==index);
+    slides=[...certificates].filter(card=>!card.hidden);
+    first=0;
+    refreshCards();
+    window.portfolioLenis?.resize();
+});
+certControls.querySelector("[data-prev]").onclick=()=>advanceCard(-1);
+certControls.querySelector("[data-next]").onclick=()=>advanceCard(1);
+pauseCert.onclick=()=>{paused=!paused;updateCards()};
+certWindow.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hovering=true;scheduleCards()}});
+certWindow.addEventListener("pointerleave",()=>{hovering=false;scheduleCards()});
+certWindow.addEventListener("focusin",scheduleCards);
+certWindow.addEventListener("focusout",()=>requestAnimationFrame(scheduleCards));
+certWindow.addEventListener("touchstart",e=>{
+    touch=e.touches.length===1?e.touches[0]:null;
+    scheduleCards();
+},{passive:true});
+certWindow.addEventListener("touchend",e=>{
+    if(!touch)return;
+    const dx=e.changedTouches[0].clientX-touch.clientX;
+    const dy=e.changedTouches[0].clientY-touch.clientY;
+    touch=null;
+    if(Math.abs(dx)>40 && Math.abs(dx)>1.5*Math.abs(dy))advanceCard(dx<0?1:-1);
+    else scheduleCards();
+},{passive:true});
+certWindow.addEventListener("touchcancel",()=>{touch=null;scheduleCards()});
+document.addEventListener("visibilitychange",scheduleCards);
+motionPreference.addEventListener("change",refreshCards);
+new ResizeObserver(refreshCards).observe(certWindow);
+new IntersectionObserver(([entry])=>{
+    inView=entry.isIntersecting;
+    scheduleCards();
+}).observe(certWindow);
+updateCards();
+
 function bukaSertifikat(kartu) {
   const thumb=kartu.querySelector("img");
   const from=thumb.getBoundingClientRect();
@@ -1727,6 +1852,8 @@ function bukaSertifikat(kartu) {
   };
   photo.src=thumb.src;
   box.classList.add("active");
+  transition?.pause();
+  scheduleCards();
   window.portfolioLenis?.stop();
   box.querySelector("button").focus({preventScroll:true});
 }
@@ -1747,6 +1874,8 @@ function tutupSertifikat(event) {
   photo.removeAttribute("src");
   window.portfolioLenis?.start();
   sourceCard?.focus({preventScroll:true});
+  transition?.play();
+  scheduleCards();
 }
 
 document.addEventListener("keydown", function(event) {
@@ -1826,7 +1955,7 @@ document.addEventListener("DOMContentLoaded", () => {
         el.classList.add("soft-reveal");
       }
     }, {rootMargin:"0px 0px 16px"});
-    document.querySelectorAll(".section-title,.about,.card,.filters button,.certificate-card,.contact .subtitle,.contact .actions").forEach(el => observer.observe(el));
+    document.querySelectorAll(".section-title,.about,.card,.filters button,.cert-window,.contact .subtitle,.contact .actions").forEach(el => observer.observe(el));
   }
 
   if (!window.gsap) return;
